@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KTR360">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.qrserver.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
+<title>KTR360 — Potheri &amp; KTR Local Noticeboard</title>
+<meta name="description" content="Zero-brokerage local noticeboard for Potheri &amp; Kattankulathur — Abode Valley, Estancia, Green Pearl, VGN &amp; Kakkan St. Buy/sell, flatmates, requests &amp; verified local services.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KTR360 — Potheri &amp; KTR Local Noticeboard">
+<meta property="og:description" content="100% Free • Zero Brokerage • Hidden Numbers • Direct Local Deals for Potheri, Abode Valley, Estancia &amp; KTR.">
+<meta property="og:url" content="https://ktr360ofc-eng.github.io/">
+<meta property="og:image" content="https://ktr360ofc-eng.github.io/og-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-dasharray='96 24' opacity='0.85'/%3E%3Ccircle cx='49' cy='18' r='3.5' fill='%2310b981'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%23ffffff'%3EK3%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg-base: #f4f7fb;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-solid: #ffffff;
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-500: #64748b;
+  --ink-400: #94a3b8;
+  --border: rgba(203, 213, 225, 0.85);
+  --border-soft: rgba(226, 232, 240, 0.9);
+  --sky-600: #0284c7;
+  --sky-50: #f0f9ff;
+  --emerald-600: #059669;
+  --emerald-50: #ecfdf5;
+  --amber-600: #d97706;
+  --amber-50: #fffbeb;
+  --rose-600: #dc2626;
+  --rose-50: #fef2f2;
+  --indigo-600: #4f46e5;
+  --indigo-50: #eef2ff;
+  --wa-green: #16a34a;
+  --tg-blue: #0284c7;
+  --ig-grad: linear-gradient(135deg, #f97316, #ec4899, #8b5cf6);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 3px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --container-max: 1140px;
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  background-color: var(--bg-base);
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.11), transparent 44%),
+    radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.10), transparent 42%),
+    radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+}
+
+body.modal-open { overflow: hidden; }
+:focus-visible { outline: 2px solid var(--sky-600); outline-offset: 2px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(244, 247, 251, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+@media (max-height: 500px) { .site-header { position: relative; } }
+
+.header-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.brand-logo { width: 38px; height: 38px; flex-shrink: 0; border-radius: 12px; box-shadow: var(--shadow-sm); display: block; }
+.brand-text { min-width: 0; }
+.brand-title { font-size: clamp(16px, 4vw, 19px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink-900); }
+.brand-sub { font-size: 11.5px; font-weight: 500; color: var(--ink-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.icon-pill-btn {
+  height: 38px; min-width: 38px; padding: 0 11px;
+  border-radius: var(--radius-pill); border: 1px solid var(--border);
+  background: var(--surface-solid); color: var(--ink-700);
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-xs);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.icon-pill-btn.has-saved { border-color: rgba(220, 38, 38, 0.35); color: var(--rose-600); background: var(--rose-50); }
+.icon-pill-btn:active { transform: scale(0.96); }
+
+.post-cta-btn {
+  height: 38px; padding: 0 15px; border-radius: var(--radius-pill); border: none;
+  background: var(--ink-900); color: #fff; font-size: 13.5px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22); transition: transform 0.12s ease, background 0.15s ease;
+}
+.post-cta-btn:active { transform: scale(0.96); }
+
+.app-main { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 12px 14px 36px; flex: 1; }
+
+.search-section { margin-bottom: 12px; }
+.search-box { position: relative; display: flex; align-items: center; }
+.search-icon { position: absolute; left: 13px; color: var(--ink-400); pointer-events: none; display: flex; }
+.search-input {
+  width: 100%; height: 44px; padding: 0 42px 0 40px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--surface); font-size: 16px;
+  font-family: inherit; color: var(--ink-900); box-shadow: var(--shadow-xs); outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.search-input:focus { border-color: var(--sky-600); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14); background: #fff; }
+.search-clear {
+  position: absolute; right: 8px; width: 30px; height: 30px; border-radius: 50%;
+  border: none; background: #e2e8f0; color: var(--ink-700); font-size: 16px; font-weight: 700;
+  cursor: pointer; display: none; align-items: center; justify-content: center;
+}
+.search-clear.visible { display: inline-flex; }
+
+.quick-chips-row {
+  display: flex; align-items: center; gap: 6px; margin-top: 8px;
+  overflow-x: auto; scrollbar-width: none; padding: 2px 20px 2px 0;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+}
+.quick-chips-row::-webkit-scrollbar { display: none; }
+.quick-chip {
+  flex-shrink: 0; height: 32px; padding: 0 12px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.88); color: var(--ink-700);
+  font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.14s ease;
+}
+.quick-chip.active { background: var(--sky-600); border-color: var(--sky-600); color: #fff; }
+
+.tabs-bar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+  background: rgba(226, 232, 240, 0.72); padding: 4px; border-radius: var(--radius-md); margin-bottom: 10px;
+}
+.tab-btn {
+  min-width: 0; height: 38px; padding: 0 4px; border-radius: 10px; border: none;
+  background: transparent; color: var(--ink-700); font-size: 13px; font-weight: 700;
+  font-family: inherit; cursor: pointer; display: inline-flex; align-items: center;
+  justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden; transition: all 0.15s ease;
+}
+.tab-btn.active { background: #fff; color: var(--ink-900); box-shadow: var(--shadow-xs); }
+.tab-count { font-size: 11px; font-weight: 700; color: var(--ink-500); }
+.tab-btn.active .tab-count { color: var(--sky-600); }
+
+@media (max-width: 380px) {
+  .tab-btn { font-size: 11.5px; gap: 3px; }
+  .tab-count { font-size: 10.5px; }
+  .header-inner { padding: 8px 10px; }
+  .app-main { padding: 10px 10px 32px; }
+}
+
+.controls-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; position: relative; }
+.subfilters-row {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; scrollbar-width: none; padding: 2px 22px 2px 0;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+}
+.subfilters-row::-webkit-scrollbar { display: none; }
+.subfilter-pill {
+  flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--ink-700);
+  font-size: 12.5px; font-weight: 600; font-family: inherit; cursor: pointer; white-space: nowrap;
+  transition: all 0.14s ease;
+}
+.subfilter-pill.active { background: var(--ink-900); border-color: var(--ink-900); color: #fff; }
+
+.sort-wrap { position: relative; flex-shrink: 0; }
+.sort-trigger-btn {
+  height: 34px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+  background: #fff; color: var(--ink-900); font-size: 12.5px; font-weight: 700;
+  font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: var(--shadow-xs);
+}
+.sort-popover {
+  position: absolute; right: 0; top: calc(100% + 6px); min-width: 165px;
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow-md); padding: 5px; z-index: 30; display: none;
+}
+.sort-popover.open { display: block; }
+.sort-opt {
+  width: 100%; text-align: left; padding: 9px 11px; border: none; background: transparent;
+  border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink-700); cursor: pointer; font-family: inherit;
+}
+.sort-opt.active { background: var(--sky-50); color: var(--sky-600); font-weight: 700; }
+
+.scam-strip {
+  display: none; align-items: flex-start; gap: 9px; background: var(--amber-50);
+  border: 1px solid rgba(217, 119, 6, 0.3); border-radius: var(--radius-md);
+  padding: 10px 13px; margin-bottom: 12px; font-size: 12.5px; line-height: 1.45; color: #78350f;
+}
+.scam-strip.visible { display: flex; }
+
+.status-banner {
+  display: none; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: var(--radius-md); margin-bottom: 12px; font-size: 13px; font-weight: 600;
+}
+.status-banner.offline { display: flex; background: var(--rose-50); border: 1px solid rgba(220, 38, 38, 0.28); color: #991b1b; }
+.status-banner.deeplink { display: flex; background: var(--sky-50); border: 1px solid rgba(2, 132, 199, 0.28); color: #075985; }
+
+.mini-btn {
+  padding: 6px 12px; border-radius: 8px; border: 1px solid currentColor; background: #fff;
+  color: inherit; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; font-family: inherit;
+}
+
+.feed-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: stretch; }
+
+.card {
+  min-width: 0; background: var(--surface); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg); padding: 15px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; height: 100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.card.highlight-card { border: 2px solid var(--sky-600); box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12), var(--shadow-sm); }
+.card.hero-card { background: linear-gradient(180deg, #fffdf4 0%, #ffffff 65%); border: 1.5px solid rgba(217, 119, 6, 0.38); }
+.card.partner-card { background: linear-gradient(180deg, #f8fbff 0%, #ffffff 55%); border: 1px solid rgba(2, 132, 199, 0.26); }
+
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+
+.badge-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+  border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 700;
+  background: #f1f5f9; color: var(--ink-700); max-width: 72%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.badge-pill.featured { background: #fef3c7; color: #92400e; }
+.badge-pill.verified { background: #e0f2fe; color: #0369a1; }
+.badge-pill.wanted { background: #f3e8ff; color: #6b21a8; }
+.badge-pill.flat { background: #ecfdf5; color: #047857; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+.card-meta-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.time-ago { font-size: 12px; font-weight: 500; color: var(--ink-500); white-space: nowrap; }
+
+.heart-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid transparent;
+  background: transparent; color: var(--ink-400); display: inline-flex;
+  align-items: center; justify-content: center; cursor: pointer; transition: all 0.14s ease;
+}
+.heart-btn.saved { color: var(--rose-600); background: var(--rose-50); border-color: rgba(220, 38, 38, 0.2); }
+
+.code-copy-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px;
+  border: 1px dashed rgba(15, 23, 42, 0.25); background: #f8fafc; color: var(--ink-900);
+  font-size: 12px; font-weight: 800; letter-spacing: 0.03em; cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.card-title { margin: 0 0 5px; font-size: 16.5px; font-weight: 800; line-height: 1.3; color: var(--ink-900); overflow-wrap: anywhere; }
+.card-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+.card-price { font-size: 18px; font-weight: 800; color: var(--ink-900); letter-spacing: -0.02em; }
+.card-cond { font-size: 12.5px; font-weight: 600; color: var(--ink-500); }
+.partner-offer { font-size: 14px; font-weight: 700; color: var(--emerald-600); margin-bottom: 7px; overflow-wrap: anywhere; }
+
+.flat-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.flat-tag { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 7px; background: #f1f5f9; color: var(--ink-700); }
+.photo-pill {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700;
+  padding: 3px 9px; border-radius: 7px; background: var(--sky-50); color: var(--sky-600);
+  text-decoration: none; border: 1px solid rgba(2, 132, 199, 0.22);
+}
+
+.card-desc { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--ink-700); overflow-wrap: anywhere; white-space: pre-line; }
+.card-desc.clamped { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.read-more-btn { align-self: flex-start; padding: 0; margin: -6px 0 10px; border: none; background: none; color: var(--sky-600); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+.card-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(226, 232, 240, 0.7); }
+.loc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12.5px; color: var(--ink-500); font-weight: 600; }
+.loc-left { display: inline-flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sold-link { border: none; background: none; color: var(--ink-500); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 4px; flex-shrink: 0; font-family: inherit; }
+.verified-note { color: var(--sky-600); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+
+.cta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cta-contacts { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; min-width: 0; }
+.cta-primary {
+  flex: 0 0 auto; height: 38px; padding: 0 15px; border-radius: 11px; border: none;
+  color: #fff; font-size: 13.5px; font-weight: 700; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; white-space: nowrap; font-family: inherit; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+.cta-primary.wa { background: var(--wa-green); }
+.cta-primary.ig { background: var(--ig-grad); }
+.cta-primary.tg { background: var(--tg-blue); }
+.cta-primary.em { background: var(--ink-900); }
+.cta-primary.call { background: #0f766e; }
+.cta-primary.link { background: var(--indigo-600); }
+
+.cta-sec {
+  width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--border);
+  background: #fff; display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; cursor: pointer; flex-shrink: 0;
+}
+.cta-sec.wa { color: var(--wa-green); background: #f0fdf4; border-color: rgba(22, 163, 74, 0.25); }
+.cta-sec.ig { color: #db2777; background: #fdf2f8; border-color: rgba(219, 39, 119, 0.25); }
+.cta-sec.tg { color: var(--tg-blue); background: #f0f9ff; border-color: rgba(2, 132, 199, 0.25); }
+.cta-sec.em { color: var(--ink-700); background: #f8fafc; }
+.cta-sec.call { color: #0f766e; background: #f0fdfa; border-color: rgba(15, 118, 110, 0.25); }
+.cta-sec.link { color: var(--indigo-600); background: var(--indigo-50); border-color: rgba(79, 70, 229, 0.25); }
+
+.cta-utils { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.util-btn {
+  width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+  background: #fff; color: var(--ink-500); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+.skel-card { background: #fff; border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.skel-line { height: 14px; border-radius: 8px; background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.empty-box { grid-column: 1 / -1; background: rgba(255, 255, 255, 0.88); border: 1.5px dashed var(--border); border-radius: var(--radius-lg); padding: 34px 20px; text-align: center; }
+.empty-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; color: var(--ink-900); }
+.empty-sub { font-size: 13.5px; color: var(--ink-500); margin: 0 0 16px; line-height: 1.45; }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.load-more-wrap { text-align: center; margin-top: 16px; }
+.outline-btn {
+  padding: 10px 18px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+  background: #fff; color: var(--ink-900); font-size: 13.5px; font-weight: 700;
+  cursor: pointer; font-family: inherit; box-shadow: var(--shadow-xs);
+}
+
+.site-footer {
+  margin-top: auto; border-top: 1px solid var(--border-soft); background: rgba(255, 255, 255, 0.78);
+  padding: 20px 16px calc(22px + env(safe-area-inset-bottom)); text-align: center;
+}
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-bottom: 10px; }
+.footer-link { border: none; background: none; color: var(--ink-700); font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 4px 6px; font-family: inherit; }
+.footer-link.accent { color: var(--sky-600); }
+.footer-disclaimer { max-width: 680px; margin: 0 auto 8px; font-size: 12px; line-height: 1.5; color: var(--ink-500); }
+.footer-bottom { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 11.5px; color: var(--ink-400); }
+.lock-trigger { border: none; background: none; color: var(--ink-400); cursor: pointer; padding: 4px; opacity: 0.55; display: inline-flex; }
+
+.back-top-btn {
+  position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--ink-900);
+  color: #fff; box-shadow: var(--shadow-md); display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 35;
+}
+.back-top-btn.visible { display: inline-flex; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px); background: #0f172a; color: #fff; padding: 11px 18px;
+  border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
+  z-index: 120; opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+  max-width: calc(100vw - 28px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center;
+}
+.modal-backdrop.open { display: flex; }
+
+.modal-sheet {
+  width: 100%; max-width: 560px; max-height: 92dvh; background: #fff;
+  border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-md);
+}
+.modal-sheet.admin-sheet { max-width: 820px; }
+
+.modal-header {
+  padding: 15px 18px; border-bottom: 1px solid var(--border-soft);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; background: #fff;
+}
+.modal-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink-900); }
+.modal-sub { font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+.close-btn {
+  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+  background: #f8fafc; color: var(--ink-700); font-size: 18px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.modal-body {
+  padding: 16px 18px calc(92px + env(safe-area-inset-bottom));
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+
+.form-group { margin-bottom: 13px; }
+.form-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-700); margin-bottom: 5px; }
+.form-hint { font-size: 11.5px; color: var(--ink-500); margin-top: 4px; line-height: 1.4; }
+.form-hint.warn { color: #b45309; font-weight: 600; }
+
+.input, .select, .textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px;
+  font-size: 16px; font-family: inherit; color: var(--ink-900); background: #fff; outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--sky-600); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12); }
+.textarea { min-height: 86px; resize: vertical; }
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.seg-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; margin-bottom: 14px; }
+.seg-btn { height: 36px; border-radius: 9px; border: none; background: transparent; color: var(--ink-700); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.seg-btn.active { background: #fff; color: var(--ink-900); box-shadow: var(--shadow-xs); }
+
+.chip-pickers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.pick-chip { padding: 5px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: #f8fafc; color: var(--ink-700); font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+
+.ch-toggles { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.ch-toggle { height: 34px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: #f8fafc; color: var(--ink-700); font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.ch-toggle.active { background: var(--sky-600); border-color: var(--sky-600); color: #fff; }
+
+.primary-btn {
+  width: 100%; height: 44px; border-radius: 12px; border: none; background: var(--ink-900);
+  color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+.primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.primary-btn.emerald { background: var(--emerald-600); }
+.primary-btn.sky { background: var(--sky-600); }
+.primary-btn.rose { background: var(--rose-600); }
+
+.code-box { background: #f8fafc; border: 1.5px dashed var(--sky-600); border-radius: 14px; padding: 16px; text-align: center; margin: 14px 0; }
+.code-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; font-weight: 800; letter-spacing: 0.08em; color: var(--ink-900); margin: 6px 0 12px; }
+
+.adm-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border-soft); padding: 0 14px; background: #fff; flex-shrink: 0; }
+.adm-tabs::-webkit-scrollbar { display: none; }
+.adm-tab { flex-shrink: 0; padding: 12px 12px 10px; border: none; border-bottom: 2.5px solid transparent; background: none; color: var(--ink-500); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.adm-tab.active { color: var(--ink-900); border-bottom-color: var(--ink-900); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi-card { padding: 14px; border-radius: 14px; border: 1px solid var(--border-soft); background: #fff; }
+.kpi-card.mint { background: var(--emerald-50); border-color: rgba(5, 150, 105, 0.25); }
+.kpi-val { font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--ink-900); }
+.kpi-card.mint .kpi-val { color: var(--emerald-600); }
+.kpi-lbl { font-size: 12px; font-weight: 700; color: var(--ink-500); margin-top: 3px; }
+
+.adm-card { border: 1px solid var(--border-soft); border-radius: 14px; padding: 13px; background: #fff; margin-bottom: 10px; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tint-btn { padding: 7px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.tint-btn.green { background: var(--emerald-50); color: #047857; border-color: rgba(5, 150, 105, 0.22); }
+.tint-btn.blue { background: var(--sky-50); color: #0369a1; border-color: rgba(2, 132, 199, 0.22); }
+.tint-btn.amber { background: var(--amber-50); color: #b45309; border-color: rgba(217, 119, 6, 0.22); }
+.tint-btn.red { background: var(--rose-50); color: #b91c1c; border-color: rgba(220, 38, 38, 0.22); }
+.tint-btn.slate { background: #f1f5f9; color: var(--ink-700); border-color: var(--border); }
+
+.sec-block { border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border-soft); background: #fff; }
+.sec-block.indigo { background: var(--indigo-50); border-color: rgba(79, 70, 229, 0.22); }
+.sec-title { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-700); text-transform: uppercase; margin: 0 0 10px; }
+
+.qr-poster { background: linear-gradient(145deg, #0f172a, #1e293b); color: #fff; border-radius: 18px; padding: 22px 18px; text-align: center; margin-top: 12px; }
+.qr-frame { display: inline-block; background: #fff; padding: 10px; border-radius: 14px; margin: 14px 0; }
+
+.rate-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0 14px; }
+.rate-table th, .rate-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border-soft); }
+.rate-table th { color: var(--ink-500); font-weight: 700; font-size: 11.5px; }
+
+@media (hover: hover) {
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .quick-chip:hover:not(.active) { background: #fff; border-color: var(--ink-400); }
+  .subfilter-pill:hover:not(.active) { background: #fff; border-color: var(--ink-400); }
+  .heart-btn:hover { background: var(--rose-50); color: var(--rose-600); }
+  .post-cta-btn:hover { background: #1e293b; }
+  .util-btn:hover { background: #f8fafc; color: var(--ink-900); }
+  .code-copy-btn:hover { background: #eef2ff; border-color: var(--indigo-600); }
+}
+
+@media (min-width: 640px) {
+  .modal-backdrop { align-items: center; padding: 18px; }
+  .modal-sheet { border-radius: 20px; max-height: 88dvh; }
+  .modal-body { padding-bottom: 24px; }
+  .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card.hero-card { grid-column: 1 / -1; }
+}
+
+@media (min-width: 768px) {
+  .header-inner { padding: 12px 22px; }
+  .app-main { padding: 18px 22px 48px; }
+  .quick-chips-row, .subfilters-row {
+    flex-wrap: wrap; overflow-x: visible; padding-right: 0;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .tabs-bar { max-width: 560px; }
+}
+
+@media (min-width: 1024px) {
+  .feed-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card.hero-card { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px 20px; align-items: center; }
+  .card.hero-card .card-top { grid-column: 1 / -1; margin-bottom: 2px; }
+  .card.hero-card .hero-left { min-width: 0; }
+  .card.hero-card .card-footer { margin-top: 0; border-top: none; border-left: 1px solid rgba(217, 119, 6, 0.22); padding: 0 0 0 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-wrap" id="brandTrigger" title="KTR360 Home">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="k3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
+        <rect width="64" height="64" rx="18" fill="url(#k3g)"/>
+        <circle cx="32" cy="32" r="22" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="96 24" opacity="0.85"/>
+        <circle cx="49" cy="18" r="3.5" fill="#10b981"/>
+        <text x="32" y="40" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="22" fill="#ffffff">K3</text>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-title">KTR360</div>
+        <div class="brand-sub">Potheri &bull; KTR Noticeboard</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-pill-btn" id="openSavedBtn" aria-label="Saved Shortlist">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span id="savedCount" style="display:none">0</span>
+      </button>
+      <button type="button" class="post-cta-btn" id="openPostBtn">+ Post</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <section class="search-section">
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input type="search" id="searchInput" class="search-input" placeholder="Cooler, abode flat, under 2000..." autocomplete="off">
+      <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="quick-chips-row" id="quickChipsRow"></div>
+  </section>
+
+  <nav class="tabs-bar" role="tablist" aria-label="Board Sections">
+    <button type="button" class="tab-btn active" data-tab="sell">Buy <span class="tab-count" id="cnt-sell">0</span></button>
+    <button type="button" class="tab-btn" data-tab="flat">Flats <span class="tab-count" id="cnt-flat">0</span></button>
+    <button type="button" class="tab-btn" data-tab="request">Requests <span class="tab-count" id="cnt-request">0</span></button>
+    <button type="button" class="tab-btn" data-tab="nearby">Nearby <span class="tab-count" id="cnt-nearby">0</span></button>
+  </nav>
+
+  <div class="controls-row">
+    <div class="subfilters-row" id="subfiltersRow"></div>
+    <div class="sort-wrap" id="sortWrap">
+      <button type="button" class="sort-trigger-btn" id="sortTriggerBtn">&#8645; <span id="sortLabel">New</span></button>
+      <div class="sort-popover" id="sortPopover">
+        <button type="button" class="sort-opt active" data-sort="newest">Newest First</button>
+        <button type="button" class="sort-opt" data-sort="low">Price: Low to High</button>
+        <button type="button" class="sort-opt" data-sort="high">Price: High to Low</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scam-strip" id="flatsScamStrip">
+    <span style="font-size:16px;line-height:1">&#9888;&#65039;</span>
+    <div><strong>Anti-Scam Warning:</strong> Never pay UPI "visiting fees", "gate pass", or "token advance" before inspecting a room in person. Flats here are strictly <strong>Zero Brokerage</strong>.</div>
+  </div>
+
+  <div class="status-banner" id="offlineBanner">
+    <span id="offlineMsg">Could not refresh live listings. Check mobile data.</span>
+    <button type="button" class="mini-btn" id="retryLoadBtn">Retry</button>
+  </div>
+
+  <div class="status-banner" id="deepLinkBanner">
+    <span id="deepLinkMsg"></span>
+    <button type="button" class="mini-btn" id="clearDeepLinkBtn">Show All</button>
+  </div>
+
+  <section class="feed-grid" id="feedGrid" aria-live="polite"></section>
+
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+    <button type="button" class="outline-btn" id="loadMoreBtn">Load More Listings</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <button type="button" class="footer-link" id="shareBoardBtn">Share Board</button>
+    <button type="button" class="footer-link accent" id="openBizBtn">List Your Business</button>
+    <button type="button" class="footer-link" id="openRulesBtn">Safety &amp; Rules</button>
+  </div>
+  <p class="footer-disclaimer">
+    KTR360 is an independent local community noticeboard for Potheri &amp; Kattankulathur, not a broker or agency. Inspect items, rooms, and documents in person before paying. Posts auto-expire in 21 days.
+  </p>
+  <div class="footer-bottom">
+    <span>KTR360 &bull; @ktr_360__</span>
+    <button type="button" class="lock-trigger" id="footerLockBtn" aria-label="Owner Access" title="Owner Access">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </button>
+  </div>
+</footer>
+
+<button type="button" class="back-top-btn" id="backTopBtn" aria-label="Back to top">&#8593;</button>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- POST MODAL -->
+<div class="modal-backdrop" id="postModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title">Post on KTR360</h2><div class="modal-sub">Free &bull; Zero Login &bull; Raw numbers stay hidden</div></div>
+      <button type="button" class="close-btn" data-close="postModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="postForm">
+        <div class="seg-3">
+          <button type="button" class="seg-btn active" data-ptype="sell">Sell Item</button>
+          <button type="button" class="seg-btn" data-ptype="flat">Flat / Room</button>
+          <button type="button" class="seg-btn" data-ptype="request">Request</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" id="titleLabel">Item Title *</label>
+          <input type="text" class="input" id="fTitle" maxlength="110" placeholder="e.g. Symphony Diet 12T Air Cooler" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" id="priceLabel">Price (&#8377;) *</label>
+            <input type="number" class="input" id="fPrice" min="0" max="500000" placeholder="e.g. 2500">
+          </div>
+          <div class="form-group" id="catWrap">
+            <label class="form-label">Category *</label>
+            <select class="select" id="fCategory"></select>
+          </div>
+        </div>
+
+        <div class="form-group" id="condWrap">
+          <label class="form-label">Condition</label>
+          <select class="select" id="fCondition">
+            <option value="Like New">Like New</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Brand New">Brand New</option>
+          </select>
+        </div>
+
+        <div id="flatExtraFields" style="display:none">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Sharing / Type</label>
+              <select class="select" id="fSharing">
+                <option value="Flatmate">Flatmate Needed</option>
+                <option value="Single Room">Single Room</option>
+                <option value="Twin PG">Twin Sharing / PG</option>
+                <option value="Full Flat">Full 1BHK/2BHK/3BHK</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preference</label>
+              <select class="select" id="fGender">
+                <option value="Any">Any</option>
+                <option value="Male">Boys / Male</option>
+                <option value="Female">Girls / Female</option>
+                <option value="Family">Family</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Furnishing</label>
+              <select class="select" id="fFurnish">
+                <option value="Semi-Furnished">Semi-Furnished</option>
+                <option value="Fully Furnished">Fully Furnished</option>
+                <option value="Unfurnished">Unfurnished</option>
+                <option value="AC Furnished">AC + Furnished</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Move-In</label>
+              <select class="select" id="fMoveIn">
+                <option value="Immediate">Immediate</option>
+                <option value="Next Month">Next Month</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Location / Society / Street *</label>
+          <input type="text" class="input" id="fLocation" maxlength="80" placeholder="e.g. Abode Valley, Estancia, Kakkan St" required>
+          <div class="form-hint warn" id="flatLocWarn" style="display:none">Society or street name only &mdash; never post your exact flat or door number.</div>
+          <div class="chip-pickers" id="locPickers"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description *</label>
+          <textarea class="textarea" id="fDesc" maxlength="800" placeholder="Key details, age, pickup timing, inclusions..." required></textarea>
+        </div>
+
+        <div class="form-group" id="photoWrap">
+          <label class="form-label">Photo Album Link (Optional)</label>
+          <input type="url" class="input" id="fPhoto" maxlength="260" placeholder="https://photos.app.goo.gl/... or Drive / IG link">
+          <div class="form-hint">Zero-cost photo option: Google Photos, Google Drive, Instagram, or Imgur only.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How Buyers Contact You (Pick 1&ndash;4) *</label>
+          <div class="form-hint warn" id="flatPrivNudge" style="display:none;margin:0 0 8px">Want extra privacy? Toggle Instagram or Telegram instead of WhatsApp.</div>
+          <div class="ch-toggles" id="postChToggles">
+            <button type="button" class="ch-toggle active" data-ch="wa">WhatsApp</button>
+            <button type="button" class="ch-toggle" data-ch="ig">Instagram</button>
+            <button type="button" class="ch-toggle" data-ch="tg">Telegram</button>
+            <button type="button" class="ch-toggle" data-ch="em">Email</button>
+          </div>
+          <div id="postChInputs">
+            <div class="form-group" data-ch-box="wa"><input type="tel" class="input" id="chWa" placeholder="10-digit WhatsApp number (e.g. 9840112345)"></div>
+            <div class="form-group" data-ch-box="ig" style="display:none"><input type="text" class="input" id="chIg" placeholder="Instagram username (without @)"></div>
+            <div class="form-group" data-ch-box="tg" style="display:none"><input type="text" class="input" id="chTg" placeholder="Telegram username (without @)"></div>
+            <div class="form-group" data-ch-box="em" style="display:none"><input type="email" class="input" id="chEm" placeholder="Email address"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Secret Remove Code (So you can mark it Sold later) *</label>
+          <div style="display:flex;gap:8px">
+            <input type="text" class="input" id="fRemoveCode" maxlength="24" placeholder="e.g. blue4821" required>
+            <button type="button" class="outline-btn" id="genCodeBtn" style="flex-shrink:0;border-radius:11px">Auto</button>
+          </div>
+          <div class="form-hint">Save this code! You will need it to wipe your contact once sold or filled.</div>
+        </div>
+
+        <button type="submit" class="primary-btn" id="submitPostBtn">Submit for Quick Review</button>
+      </form>
+
+      <div id="postSuccessView" style="display:none;text-align:center;padding:8px 0">
+        <div style="font-size:40px;margin-bottom:6px">&#9989;</div>
+        <h3 style="margin:0 0 6px;font-size:19px">Submitted to KTR360!</h3>
+        <p style="font-size:13.5px;color:var(--ink-500);margin:0 0 12px;line-height:1.5">Your listing is in quick moderation and will go live shortly. <strong>Save your Secret Remove Code now</strong> so you can mark it Sold &amp; wipe your number anytime:</p>
+        <div class="code-box">
+          <div style="font-size:11.5px;font-weight:700;color:var(--ink-500);text-transform:uppercase">Your Secret Remove Code</div>
+          <div class="code-mono" id="savedCodeDisplay"></div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="outline-btn" id="copyCodeSuccessBtn">Copy Code</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="outline-btn" id="waSaveCodeLink" style="text-decoration:none;color:var(--wa-green);border-color:rgba(22,163,74,0.35)">Save to My WhatsApp</a>
+          </div>
+        </div>
+        <button type="button" class="primary-btn" id="donePostSuccessBtn">Back to Board</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARK SOLD MODAL -->
+<div class="modal-backdrop" id="soldModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title">Mark Sold / Filled</h2><div class="modal-sub" id="soldItemTitle"></div></div>
+      <button type="button" class="close-btn" data-close="soldModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="soldForm">
+        <input type="hidden" id="soldItemId">
+        <div class="form-group">
+          <label class="form-label">Enter Your Secret Remove Code</label>
+          <input type="text" class="input" id="soldCodeInput" placeholder="Code you created when posting" required>
+          <div class="form-hint">Marking sold removes the listing immediately and permanently wipes all contact channels to Hidden.</div>
+        </div>
+        <button type="submit" class="primary-btn emerald" id="confirmSoldBtn">Confirm Sold &amp; Wipe Contact</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT / URGENT TAKEDOWN MODAL -->
+<div class="modal-backdrop" id="reportModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title">Report Listing</h2><div class="modal-sub" id="reportItemTitle"></div></div>
+      <button type="button" class="close-btn" data-close="reportModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="reportItemId">
+      <div class="sec-block" style="background:var(--rose-50);border-color:rgba(220,38,38,0.28)">
+        <div style="font-weight:800;font-size:14px;color:#991b1b;margin-bottom:5px">Unauthorized Number or Harassment?</div>
+        <p style="font-size:12.5px;color:#7f1d1d;margin:0 0 10px;line-height:1.45">If someone posted your phone number or handle without permission, tap below for instant owner alert + direct Instagram takedown DM.</p>
+        <button type="button" class="primary-btn rose" id="urgentReportBtn">Urgent Takedown &amp; Open DM</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Other Issue</label>
+        <select class="select" id="reportReason">
+          <option value="Broker / Commercial Spam">Broker / Commercial Spam</option>
+          <option value="Already Sold / Dead Listing">Already Sold / Dead Listing</option>
+          <option value="Scam / Visiting Fee Demand">Scam / Visiting Fee Demand</option>
+          <option value="Inappropriate / Misleading">Inappropriate / Misleading</option>
+        </select>
+      </div>
+      <button type="button" class="primary-btn" id="submitReportBtn">Submit Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHORTLIST MODAL -->
+<div class="modal-backdrop" id="savedModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title">Saved Shortlist</h2><div class="modal-sub">Stored privately on this device</div></div>
+      <button type="button" class="close-btn" data-close="savedModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap" id="savedTopActions">
+        <button type="button" class="outline-btn" id="waExportSavedBtn" style="color:var(--wa-green);border-color:rgba(22,163,74,0.35)">WhatsApp List &#8599;</button>
+        <button type="button" class="outline-btn" id="clearSavedBtn">Clear All</button>
+      </div>
+      <div id="savedListWrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIST YOUR BUSINESS MODAL -->
+<div class="modal-backdrop" id="bizModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title">Promote on KTR360</h2><div class="modal-sub">Reach Potheri, Abode Valley, Estancia &amp; KTR locals</div></div>
+      <button type="button" class="close-btn" data-close="bizModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="sec-block" style="background:var(--emerald-50);border-color:rgba(5,150,105,0.28)">
+        <strong style="color:#065f46">Free 7-Day Tracked Trial:</strong> Every new Potheri partner gets a live card, custom <code>KTR-</code> code, and click proof before paying &#8377;1.
+      </div>
+      <table class="rate-table">
+        <thead><tr><th>Placement Slot</th><th>Founding Rate</th><th>Standard</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nearby Verified</strong></td><td>&#8377;1,500&ndash;2,000/mo</td><td>&#8377;3,000/mo</td></tr>
+          <tr><td><strong>In-Feed Verified Local</strong></td><td>&#8377;3,500&ndash;4,500/mo</td><td>&#8377;7,500/mo</td></tr>
+          <tr><td><strong>&#9733; Featured #1 (Per Tab)</strong><br><span style="color:var(--ink-500);font-size:11px">Flats / Buy / Nearby / Requests</span></td><td>&#8377;2,000&ndash;5,000/mo</td><td>&#8377;4,000&ndash;10,000/mo</td></tr>
+        </tbody>
+      </table>
+      <form id="bizForm">
+        <div class="form-group"><label class="form-label">Business Name *</label><input type="text" class="input" id="bizName" placeholder="e.g. Sri Sai Mens PG / Potheri Tiffins" required></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Category</label><select class="select" id="bizCat"></select></div>
+          <div class="form-group"><label class="form-label">Area / Landmark</label><input type="text" class="input" id="bizLoc" placeholder="e.g. Kakkan St, Potheri"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Offer / Details</label><input type="text" class="input" id="bizOffer" placeholder="e.g. Free trial meal / Zero deposit"></div>
+        <button type="submit" class="primary-btn sky">Start Free 7-Day Trial via DM</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- SAFETY & RULES MODAL -->
+<div class="modal-backdrop" id="rulesModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title">Safety &amp; Board Rules</h2><div class="modal-sub">Keep Potheri &amp; KTR spam-free and safe</div></div>
+      <button type="button" class="close-btn" data-close="rulesModal">&times;</button>
+    </div>
+    <div class="modal-body" style="font-size:13.5px;line-height:1.55;color:var(--ink-700)">
+      <p><strong>1. Never Pay Advance / Visiting Fees:</strong> Legitimate owners and flatmates do not charge UPI gate-pass or visiting fees before showing a room.</p>
+      <p><strong>2. Protect Your Door Number:</strong> Post only your society or street name (e.g. Abode Valley, Estancia) &mdash; never exact flat numbers.</p>
+      <p><strong>3. Zero-Brokerage Flats Tab:</strong> The Flats tab is strictly for direct owners, flatmates, and resident transfers. Commercial PGs &amp; agencies belong in <strong>Nearby</strong>.</p>
+      <p><strong>4. Hidden Contacts &amp; Instant Wipe:</strong> Raw phone numbers stay hidden behind action buttons. Marking an item Sold permanently erases your contact from the server.</p>
+      <p><strong>5. Instant Takedown:</strong> Found your number posted without consent? Tap the Flag icon &rarr; <strong>Urgent Takedown</strong> or DM <strong>@ktr_360__</strong> for rapid removal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- INFO / AI OUTPUT MODAL -->
+<div class="modal-backdrop" id="infoModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title" id="infoTitle">Details</h2></div>
+      <button type="button" class="close-btn" data-close="infoModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <pre id="infoBody" style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.55;margin:0 0 16px;color:var(--ink-900);background:#f8fafc;padding:13px;border-radius:12px;border:1px solid var(--border-soft)"></pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="primary-btn sky" id="infoCopyBtn" style="display:none;flex:1">Copy Draft</button>
+        <button type="button" class="primary-btn" data-close="infoModal" style="flex:1">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OWNER ADMIN MODAL -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal-sheet admin-sheet">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title">KTR360 Admin</h2>
+        <div class="modal-sub" id="admSubtitle">Locked &bull; Google Sheets Backend</div>
+      </div>
+      <button type="button" class="close-btn" data-close="adminModal">&times;</button>
+    </div>
+
+    <div id="admLoginView" class="modal-body">
+      <form id="admLoginForm">
+        <div class="form-group">
+          <label class="form-label">Owner Password</label>
+          <input type="password" class="input" id="admPassInput" placeholder="Enter Admin Password" required autocomplete="current-password">
+          <div class="form-hint">Verified strictly on Apps Script with 5-try server lockout.</div>
+        </div>
+        <button type="submit" class="primary-btn" id="admLoginBtn">Unlock Dashboard</button>
+      </form>
+    </div>
+
+    <div id="admDashWrap" style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div class="adm-tabs">
+        <button type="button" class="adm-tab active" data-atab="posts">Posts</button>
+        <button type="button" class="adm-tab" data-atab="partners">Local Partners &amp; Clicks</button>
+        <button type="button" class="adm-tab" data-atab="settings">Password &amp; Sheet</button>
+        <button type="button" class="adm-tab" data-atab="qr">Share QR</button>
+      </div>
+      <div class="modal-body" id="admTabBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN EDIT POST MODAL -->
+<div class="modal-backdrop" id="editPostModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title">Edit Listing</h2><div class="modal-sub" id="editPostIdSub"></div></div>
+      <button type="button" class="close-btn" data-close="editPostModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="editPostForm">
+        <input type="hidden" id="epId">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Tab Type</label>
+            <select class="select" id="epType">
+              <option value="sell">Buy &amp; Sell</option>
+              <option value="flat">Flats &amp; PGs</option>
+              <option value="request">Requests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="select" id="epStatus">
+              <option value="PENDING">PENDING</option>
+              <option value="LIVE">LIVE</option>
+              <option value="HIDDEN">HIDDEN</option>
+              <option value="SOLD">SOLD (Wipes Contact)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Title</label><input type="text" class="input" id="epTitle" required></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Price (&#8377;)</label><input type="number" class="input" id="epPrice"></div>
+          <div class="form-group"><label class="form-label">Category</label><input type="text" class="input" id="epCat"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Location</label><input type="text" class="input" id="epLoc"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea class="textarea" id="epDesc"></textarea></div>
+        <button type="submit" class="primary-btn emerald" id="saveEditPostBtn">Save Changes</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const CONFIG = {
+    scriptUrl: "https://script.google.com/macros/s/AKfycbymSR13uvvg2DV7OBZF6hfDXgkXis4rpddSoTjLl--NqZQ2kIh3i8yC1cG-rCzmqkta/exec",
+    igHandle: "ktr_360__",
+    bizWhatsapp: "",
+    siteUrl: "https://ktr360ofc-eng.github.io/"
+  };
+
+  const BUY_CATS = ['All', 'Electronics', 'Room & Cooling', 'Furniture', 'Books & Lab', 'Cycles & Scooties', 'Move-Out Bundles', 'Sports & Music'];
+  const FLAT_AREAS = ['All', 'Abode Valley', 'Estancia', 'Green Pearl', 'VGN', 'Potheri / Kakkan St', 'Thailavaram / GST'];
+  const REQ_CATS = ['All', 'Flats & PGs', 'Room & Cooling', 'Electronics', 'Books & Lab', 'Cycles & Scooties', 'Services & Other'];
+  const NEARBY_CATS = ['All', 'Stays & PGs', 'Food, Tiffin & Cakes', 'Tech & Repair', 'Bike & Car Rental', 'Laundry & Water', 'Clinic & Optical', 'Gym, Turf & Salon', 'Coaching & Print', 'Local Services'];
+  const LOC_CHIPS = ['Abode Valley', 'Estancia', 'Green Pearl', 'VGN Southern Ave', 'Kakkan St, Potheri', 'Potheri Station', 'Thailavaram', 'GST Road'];
+  const QUICK_CHIPS = [
+    { label: 'Under \u20B91500', q: 'under 1500', tab: null },
+    { label: 'Abode Flat', q: 'abode', tab: 'flat' },
+    { label: 'Estancia', q: 'estancia', tab: null },
+    { label: '1BHK / 2BHK', q: 'bhk', tab: 'flat' },
+    { label: 'Chair / Desk', q: 'chair', tab: 'sell' },
+    { label: 'Cooler', q: 'cooler', tab: 'sell' },
+    { label: 'Tiffin', q: 'tiffin', tab: 'nearby' },
+    { label: 'PG / Stay', q: 'pg', tab: 'nearby' }
+  ];
+
+  const LS_SAVED = 'ktr360_saved_v1';
+  const LS_FEED_CACHE = 'ktr360_feed_snap_v1';
+  const LS_REPORTED = 'ktr360_reported_v1';
+  const LS_REPORT_TS = 'ktr360_report_ts_v1';
+  const LS_SCRIPT_URL = 'ktr360_exec_url_v1';
+
+  const state = {
+    scriptUrl: localStorage.getItem(LS_SCRIPT_URL) || CONFIG.scriptUrl,
+    items: [],
+    partners: [],
+    adminItems: [],
+    adminPartners: [],
+    tab: 'sell',
+    sub: 'All',
+    sort: 'newest',
+    q: '',
+    pageSize: 12,
+    savedIds: loadJson(LS_SAVED, []),
+    deepLinkId: null,
+    loading: true,
+    offline: false,
+    adminPass: '',
+    admTab: 'posts',
+    admPostFilter: 'PENDING',
+    partnerDrawerOpen: false,
+    editingPartnerId: '',
+    sessionSeed: Math.floor(Math.random() * 997),
+    clickCooldown: {},
+    infoDraftText: ''
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function loadJson(k, fb) {
+    try { const v = JSON.parse(localStorage.getItem(k)); return v != null ? v : fb; } catch (_) { return fb; }
+  }
+  function saveJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function safeHref(url) {
+    const s = String(url || '').trim();
+    if (/^(https:\/\/|mailto:|tel:)/i.test(s)) return s;
+    return '#';
+  }
+
+  function cleanContactInput(s) {
+    return String(s || '').replace(/[\u200B-\u200D\uFEFF|\r\n\t]/g, '').trim();
+  }
+
+  function formatINR(n) {
+    const num = Number(n) || 0;
+    return num ? '\u20B9' + num.toLocaleString('en-IN') : 'Flexible / Discuss';
+  }
+
+  function timeAgo(ts) {
+    const t = Number(ts) || 0;
+    if (!t) return 'Recent';
+    const diff = Math.max(0, Date.now() - t);
+    const mins = Math.floor(diff / 60000);
+    if (mins < 2) return 'Just now';
+    if (mins < 60) return mins + 'm ago';
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + 'h ago';
+    const days = Math.floor(hrs / 24);
+    return days + 'd ago';
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  async function copyText(txt, okMsg) {
+    try {
+      await navigator.clipboard.writeText(txt);
+      if (okMsg) toast(okMsg);
+      return true;
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); if (okMsg) toast(okMsg); return true; } catch (__) { return false; }
+      finally { ta.remove(); }
+    }
+  }
+
+  function openExternal(url) {
+    const w = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!w) window.location.href = url;
+  }
+
+  /* MODAL STACK + ANDROID BACK-BUTTON SUPPORT */
+  const openModals = [];
+  function openModal(id) {
+    const el = $(id);
+    if (!el || el.classList.contains('open')) return;
+    el.classList.add('open');
+    document.body.classList.add('modal-open');
+    openModals.push(id);
+    try { history.pushState({ ktrModal: id }, ''); } catch (_) {}
+  }
+
+  function closeModal(id, fromPop) {
+    const el = $(id);
+    if (!el || !el.classList.contains('open')) return;
+    el.classList.remove('open');
+    const idx = openModals.lastIndexOf(id);
+    if (idx > -1) openModals.splice(idx, 1);
+    if (!openModals.length) document.body.classList.remove('modal-open');
+    if (!fromPop && history.state && history.state.ktrModal === id) {
+      try { history.back(); } catch (_) {}
+    }
+  }
+
+  window.addEventListener('popstate', () => {
+    if (openModals.length) closeModal(openModals[openModals.length - 1], true);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && openModals.length) closeModal(openModals[openModals.length - 1]);
+    if (e.altKey && e.shiftKey && (e.key === 'K' || e.key === 'k')) { e.preventDefault(); openAdmin(); }
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+    bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); });
+  });
+  document.querySelectorAll('[data-close]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+
+  /* API LAYER (CORS-SAFE FOR APPS SCRIPT) */
+  async function apiPost(payload) {
+    if (!state.scriptUrl) return { ok: false, error: 'Backend URL not configured.' };
+    const res = await fetch(state.scriptUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  function trackPartnerClick(partnerId) {
+    if (!partnerId || !state.scriptUrl) return;
+    const now = Date.now();
+    if (state.clickCooldown[partnerId] && now - state.clickCooldown[partnerId] < 15000) return;
+    state.clickCooldown[partnerId] = now;
+    const body = JSON.stringify({ action: 'trackClick', partnerId: partnerId });
+    try {
+      fetch(state.scriptUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: body
+      }).catch(() => {});
+    } catch (_) {
+      try { navigator.sendBeacon(state.scriptUrl, new Blob([body], { type: 'text/plain' })); } catch (__) {}
+    }
+  }
+
+  async function loadPublicData() {
+    const snap = loadJson(LS_FEED_CACHE, null);
+    if (snap && Array.isArray(snap.items)) {
+      state.items = snap.items;
+      state.partners = snap.partners || [];
+      state.loading = false;
+      pruneSavedIds();
+      renderAll();
+    } else {
+      state.loading = true;
+      renderSkeletons();
+    }
+
+    try {
+      const res = await fetch(state.scriptUrl + '?v=' + Date.now(), { cache: 'no-store' });
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || 'Bad response');
+      state.items = Array.isArray(data.items) ? data.items : [];
+      state.partners = Array.isArray(data.partners) ? data.partners : [];
+      state.offline = false;
+      state.loading = false;
+      saveJson(LS_FEED_CACHE, { items: state.items, partners: state.partners, ts: Date.now() });
+      pruneSavedIds();
+      applyDeepLinkIfPresent();
+      renderAll();
+    } catch (_) {
+      state.loading = false;
+      state.offline = true;
+      renderAll();
+    }
+  }
+
+  function pruneSavedIds() {
+    const liveIds = new Set(state.items.map((x) => x.id));
+    const next = state.savedIds.filter((id) => liveIds.has(id));
+    if (next.length !== state.savedIds.length) {
+      state.savedIds = next;
+      saveJson(LS_SAVED, next);
+    }
+    updateSavedBadge();
+  }
+
+  function updateSavedBadge() {
+    const c = state.savedIds.length;
+    const badge = $('savedCount');
+    const btn = $('openSavedBtn');
+    badge.textContent = String(c);
+    badge.style.display = c ? 'inline' : 'none';
+    btn.classList.toggle('has-saved', c > 0);
+  }
+
+  /* CHANNEL PARSER & CTA RENDERER */
+  function parseChannels(raw) {
+    const out = [];
+    const s = String(raw || '').trim();
+    if (!s || s.toLowerCase() === 'hidden') return out;
+    if (s.includes(':')) {
+      s.split('|').forEach((part) => {
+        const i = part.indexOf(':');
+        if (i < 1) return;
+        const type = part.slice(0, i).trim().toLowerCase();
+        const val = part.slice(i + 1).trim();
+        if (val && ['wa', 'ig', 'tg', 'em', 'call', 'link'].includes(type)) out.push({ type: type, val: val });
+      });
+    } else if (/^\d{10,12}$/.test(s.replace(/\D/g, ''))) {
+      out.push({ type: 'wa', val: s.replace(/\D/g, '').slice(-10) });
+    }
+    return out;
+  }
+
+  const CH_META = {
+    wa: { label: 'WhatsApp', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.12-1.53A9.92 9.92 0 1 0 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>' },
+    ig: { label: 'Instagram', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>' },
+    tg: { label: 'Telegram', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.19a1.1 1.1 0 0 0-1.16-.17L2.88 11.1a1 1 0 0 0 .06 1.88l4.53 1.51 1.73 5.2a.9.9 0 0 0 1.47.37l2.63-2.55 4.44 3.27a1.1 1.1 0 0 0 1.72-.66l2.8-14.6a1.1 1.1 0 0 0-.32-1.33z"/></svg>' },
+    em: { label: 'Email', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>' },
+    call: { label: 'Call', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' },
+    link: { label: 'Visit', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' }
+  };
+
+  function channelUrl(ch, itemTitle, isPartner, code) {
+    if (ch.type === 'wa') {
+      const d = ch.val.replace(/\D/g, '');
+      const full = d.length === 10 ? '91' + d : d;
+      const msg = isPartner
+        ? 'Hi, saw ' + itemTitle + ' on KTR360 (Code: ' + (code || 'KTR360') + '). Please share details.'
+        : 'Hi, saw your KTR360 listing "' + itemTitle + '". Is it still available? Could you share 1-2 photos?';
+      return 'https://wa.me/' + full + '?text=' + encodeURIComponent(msg);
+    }
+    if (ch.type === 'ig') return 'https://instagram.com/' + encodeURIComponent(ch.val.replace(/^@+/, ''));
+    if (ch.type === 'tg') return 'https://t.me/' + encodeURIComponent(ch.val.replace(/^@+/, ''));
+    if (ch.type === 'em') return 'mailto:' + ch.val + '?subject=' + encodeURIComponent('KTR360: ' + itemTitle);
+    if (ch.type === 'call') return 'tel:+91' + ch.val.replace(/\D/g, '').slice(-10);
+    if (ch.type === 'link') return safeHref(ch.val);
+    return '#';
+  }
+
+  function buildCtaHtml(channels, title, isPartner, partnerId, code) {
+    if (!channels.length) return '<span style="font-size:12px;color:var(--ink-400)">Contact hidden</span>';
+    return channels.map((ch, idx) => {
+      const meta = CH_META[ch.type] || CH_META.link;
+      const href = escapeHtml(channelUrl(ch, title, isPartner, code));
+      const pAttr = isPartner ? ' data-partner-click="' + escapeHtml(partnerId) + '"' : '';
+      const callAttr = ch.type === 'call' ? ' data-call-num="' + escapeHtml(ch.val.replace(/\D/g, '').slice(-10)) + '"' : '';
+      const targetAttr = (ch.type === 'call' || ch.type === 'em') ? '' : ' target="_blank" rel="noopener noreferrer"';
+      if (idx === 0) {
+        return '<a href="' + href + '" class="cta-primary ' + ch.type + '"' + targetAttr + pAttr + callAttr + '>' + meta.icon + '<span>' + meta.label + '</span></a>';
+      }
+      return '<a href="' + href + '" class="cta-sec ' + ch.type + '" title="' + meta.label + '" aria-label="' + meta.label + '"' + targetAttr + pAttr + callAttr + '>' + meta.icon + '</a>';
+    }).join('');
+  }
+
+  /* SEARCH & TYPO-TOLERANT MATCHING */
+  const LANDMARK_REGEX = {
+    'Abode Valley': /abod|abode/i,
+    'Estancia': /estans?ia|zoho/i,
+    'Green Pearl': /green\s*pearl|gp/i,
+    'VGN': /vgn|southern/i,
+    'Potheri / Kakkan St': /poth?eri|kak?kan|station|srm/i,
+    'Thailavaram / GST': /thay?lavaram|gst|guduvanch/i
+  };
+
+  function matchesQuery(textBlob, price, qStr) {
+    const q = qStr.trim().toLowerCase();
+    if (!q) return true;
+    const underM = q.match(/(?:under|below|<|<=)\s*(\d+)/);
+    let maxPrice = null;
+    let rem = q;
+    if (underM) {
+      maxPrice = Number(underM[1]);
+      rem = q.replace(underM[0], '').trim();
+    }
+    if (maxPrice !== null && (Number(price) || 0) > maxPrice) return false;
+    if (!rem) return true;
+    const words = rem.split(/\s+/).filter(Boolean);
+    const blob = textBlob.toLowerCase();
+    return words.every((w) => {
+      if (blob.includes(w)) return true;
+      if (/^abod/.test(w) && /abod/.test(blob)) return true;
+      if (/^estans/.test(w) && /estans?ia/.test(blob)) return true;
+      if (/^kakan/.test(w) && /kak?kan/.test(blob)) return true;
+      if (/^thay?lav/.test(w) && /thay?lav/.test(blob)) return true;
+      return false;
+    });
+  }
+
+  function filterItemsForTab(tab, ignoreSub) {
+    if (tab === 'nearby') {
+      return state.partners.filter((p) => {
+        const parts = String(p.targetCategory || 'All|Local Services').split('|');
+        const bizCat = parts[1] || parts[0] || 'Local Services';
+        if (!ignoreSub && state.sub !== 'All' && bizCat !== state.sub) return false;
+        const blob = [p.name, p.tagline, p.description, p.location, bizCat, p.code].join(' ');
+        return matchesQuery(blob, 0, state.q);
+      });
+    }
+    return state.items.filter((it) => {
+      if (it.postType !== tab) return false;
+      if (!ignoreSub && state.sub !== 'All') {
+        if (tab === 'flat') {
+          const rx = LANDMARK_REGEX[state.sub];
+          const locBlob = [it.location, it.title, it.description].join(' ');
+          if (rx ? !rx.test(locBlob) : !locBlob.toLowerCase().includes(state.sub.toLowerCase())) return false;
+        } else if (it.category !== state.sub) {
+          return false;
+        }
+      }
+      const blob = [it.title, it.category, it.location, it.description, it.sharingType, it.genderPref, it.furnishing, it.moveIn].join(' ');
+      return matchesQuery(blob, it.price, state.q);
+    });
+  }
+
+  /* PER-TAB FEATURED + IN-FEED PARTNER TARGETING */
+  const TAB_KEY_MAP = { sell: 'Buy', flat: 'Flats', request: 'Requests', nearby: 'Nearby' };
+
+  function getFeaturedPartnerForTab(tab) {
+    const targetName = TAB_KEY_MAP[tab] || 'All';
+    const heroes = state.partners.filter((p) => p.placement === 'hero');
+    const exact = heroes.find((p) => String(p.targetCategory || '').split('|')[0] === targetName);
+    if (exact) return exact;
+    return heroes.find((p) => String(p.targetCategory || 'All').split('|')[0] === 'All') || null;
+  }
+
+  function getInfeedPartnersForTab(tab, excludeId) {
+    const targetName = TAB_KEY_MAP[tab] || 'All';
+    const list = state.partners.filter((p) => {
+      if (p.id === excludeId || p.placement !== 'infeed') return false;
+      const tFeed = String(p.targetCategory || 'All').split('|')[0];
+      return tFeed === 'All' || tFeed === targetName;
+    });
+    if (list.length <= 1) return list;
+    const shift = state.sessionSeed % list.length;
+    return list.slice(shift).concat(list.slice(0, shift));
+  }
+
+  /* RENDERING */
+  function renderQuickChips() {
+    $('quickChipsRow').innerHTML = QUICK_CHIPS.map((c) => {
+      const act = state.q.toLowerCase() === c.q.toLowerCase() ? ' active' : '';
+      return '<button type="button" class="quick-chip' + act + '" data-q="' + escapeHtml(c.q) + '" data-qtab="' + (c.tab || '') + '">' + escapeHtml(c.label) + '</button>';
+    }).join('');
+  }
+
+  function renderSubfilters() {
+    const list = state.tab === 'sell' ? BUY_CATS
+      : state.tab === 'flat' ? FLAT_AREAS
+      : state.tab === 'request' ? REQ_CATS : NEARBY_CATS;
+    if (!list.includes(state.sub)) state.sub = 'All';
+    $('subfiltersRow').innerHTML = list.map((s) =>
+      '<button type="button" class="subfilter-pill' + (state.sub === s ? ' active' : '') + '" data-sub="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>'
+    ).join('');
+    $('sortWrap').style.display = state.tab === 'nearby' ? 'none' : 'block';
+    $('flatsScamStrip').classList.toggle('visible', state.tab === 'flat');
+  }
+
+  function updateTabCounts() {
+    ['sell', 'flat', 'request', 'nearby'].forEach((t) => {
+      $('cnt-' + t).textContent = String(filterItemsForTab(t, true).length);
+    });
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+  }
+
+  function buildPartnerCardHtml(p, isHero, labelText) {
+    const channels = parseChannels(p.whatsapp);
+    const bizCat = (String(p.targetCategory || '').split('|')[1] || 'Local Partner').trim();
+    const badgeClass = isHero ? 'featured' : 'verified';
+    const badgeLabel = isHero ? '\u2605 Featured' : (labelText || 'Verified Local');
+    const ctas = buildCtaHtml(channels, p.name, true, p.id, p.code);
+    const longDesc = String(p.description || '').length > 110;
+    return '<article class="card ' + (isHero ? 'hero-card' : 'partner-card') + '">' +
+      '<div class="card-top">' +
+        '<span class="badge-pill ' + badgeClass + '">' + escapeHtml(badgeLabel) + ' &bull; ' + escapeHtml(bizCat) + '</span>' +
+        '<button type="button" class="code-copy-btn" data-copy-code="' + escapeHtml(p.code || 'KTR360') + '" title="Copy Partner Code">' +
+          escapeHtml(p.code || 'KTR360') + ' <span aria-hidden="true">&#10697;</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="hero-left">' +
+        '<h3 class="card-title">' + escapeHtml(p.name) + '</h3>' +
+        (p.tagline ? '<div class="partner-offer">' + escapeHtml(p.tagline) + '</div>' : '') +
+        '<p class="card-desc' + (longDesc ? ' clamped' : '') + '">' + escapeHtml(p.description) + '</p>' +
+        (longDesc ? '<button type="button" class="read-more-btn">Read more</button>' : '') +
+      '</div>' +
+      '<div class="card-footer">' +
+        '<div class="loc-row">' +
+          '<span class="loc-left">&#128205; ' + escapeHtml(p.location || 'Potheri / KTR') + '</span>' +
+          '<span class="verified-note">&#10003; Verified</span>' +
+        '</div>' +
+        '<div class="cta-row">' +
+          '<div class="cta-contacts">' + ctas + '</div>' +
+          '<div class="cta-utils">' +
+            '<button type="button" class="util-btn" data-share-partner="' + escapeHtml(p.name) + '" aria-label="Share Partner">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function buildPostCardHtml(it) {
+    const saved = state.savedIds.includes(it.id);
+    const channels = parseChannels(it.contactValue);
+    const ctas = buildCtaHtml(channels, it.title, false, '', '');
+    const badgeCls = it.postType === 'request' ? 'wanted' : (it.postType === 'flat' ? 'flat' : '');
+    const badgeTxt = it.postType === 'request' ? ('Wanted \u2022 ' + (it.category || 'General')) : (it.category || 'Listing');
+    const longDesc = String(it.description || '').length > 115;
+    const isHi = state.deepLinkId === it.id;
+
+    let flatPills = '';
+    if (it.postType === 'flat') {
+      const tags = [it.sharingType, it.genderPref, it.furnishing, it.moveIn].filter(Boolean);
+      flatPills = tags.map((t) => '<span class="flat-tag">' + escapeHtml(t) + '</span>').join('');
+    }
+    const photoHtml = it.photoLink && /^https:\/\//i.test(it.photoLink)
+      ? '<a href="' + escapeHtml(it.photoLink) + '" target="_blank" rel="noopener noreferrer" class="photo-pill">&#128247; Photos</a>'
+      : '';
+    const priceStr = it.postType === 'request'
+      ? (it.price ? 'Budget ' + formatINR(it.price) : 'Open Budget')
+      : (formatINR(it.price) + (it.postType === 'flat' && it.price ? '<span style="font-size:12px;font-weight:600;color:var(--ink-500)">/mo</span>' : ''));
+
+    return '<article class="card' + (isHi ? ' highlight-card' : '') + '" data-post-id="' + escapeHtml(it.id) + '">' +
+      '<div class="card-top">' +
+        '<span class="badge-pill ' + badgeCls + '"><span class="dot"></span>' + escapeHtml(badgeTxt) + '</span>' +
+        '<div class="card-meta-right">' +
+          '<span class="time-ago">' + escapeHtml(timeAgo(it.createdAt)) + '</span>' +
+          '<button type="button" class="heart-btn' + (saved ? ' saved' : '') + '" data-save-id="' + escapeHtml(it.id) + '" aria-label="Save listing">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (saved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.1"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<h3 class="card-title">' + escapeHtml(it.title) + '</h3>' +
+      '<div class="card-price-row">' +
+        '<span class="card-price">' + priceStr + '</span>' +
+        (it.condition && it.postType === 'sell' ? '<span class="card-cond">&bull; ' + escapeHtml(it.condition) + '</span>' : '') +
+      '</div>' +
+      ((flatPills || photoHtml) ? '<div class="flat-tags">' + flatPills + photoHtml + '</div>' : '') +
+      '<p class="card-desc' + (longDesc ? ' clamped' : '') + '">' + escapeHtml(it.description) + '</p>' +
+      (longDesc ? '<button type="button" class="read-more-btn">Read more</button>' : '') +
+      '<div class="card-footer">' +
+        '<div class="loc-row">' +
+          '<span class="loc-left">&#128205; ' + escapeHtml(it.location) + '</span>' +
+          (it.hasRemoveCode ? '<button type="button" class="sold-link" data-sold-id="' + escapeHtml(it.id) + '">' + (it.postType === 'flat' ? 'Filled?' : 'Sold?') + '</button>' : '') +
+        '</div>' +
+        '<div class="cta-row">' +
+          '<div class="cta-contacts">' + ctas + '</div>' +
+          '<div class="cta-utils">' +
+            '<button type="button" class="util-btn" data-share-id="' + escapeHtml(it.id) + '" aria-label="Share listing">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>' +
+            '</button>' +
+            '<button type="button" class="util-btn" data-report-id="' + escapeHtml(it.id) + '" aria-label="Report listing">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderSkeletons() {
+    $('feedGrid').innerHTML = [1, 2, 3].map(() =>
+      '<div class="skel-card"><div class="skel-line" style="width:38%"></div><div class="skel-line" style="width:82%;height:20px"></div><div class="skel-line" style="width:30%"></div><div class="skel-line" style="width:94%"></div><div class="skel-line" style="width:55%;height:36px;margin-top:8px"></div></div>'
+    ).join('');
+  }
+
+  function renderFeed() {
+    const grid = $('feedGrid');
+    if (state.loading) { renderSkeletons(); return; }
+    $('offlineBanner').className = state.offline ? 'status-banner offline' : 'status-banner';
+
+    const hero = !state.q && state.sub === 'All' ? getFeaturedPartnerForTab(state.tab) : null;
+    let list = filterItemsForTab(state.tab, false);
+
+    if (state.tab === 'nearby') {
+      const rest = hero ? list.filter((p) => p.id !== hero.id) : list;
+      let html = hero ? buildPartnerCardHtml(hero, true) : '';
+      html += rest.map((p) => buildPartnerCardHtml(p, false, 'Verified Partner')).join('');
+      if (!html) {
+        html = '<div class="empty-box"><h3 class="empty-title">No local partners here yet</h3><p class="empty-sub">Own a PG, tiffin service, repair shop, or rental in Potheri / KTR? Get a free 7-day tracked trial.</p><div class="empty-actions"><button type="button" class="outline-btn" id="emptyBizBtn">List Your Business Free</button></div></div>';
+      }
+      grid.innerHTML = html;
+      $('loadMoreWrap').style.display = 'none';
+      return;
+    }
+
+    if (state.sort === 'low') list.sort((a, b) => (a.price || 9e9) - (b.price || 9e9));
+    else if (state.sort === 'high') list.sort((a, b) => (b.price || 0) - (a.price || 0));
+    else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    if (state.deepLinkId) {
+      const idx = list.findIndex((x) => x.id === state.deepLinkId);
+      if (idx > 0) list = [list[idx]].concat(list.slice(0, idx), list.slice(idx + 1));
+    }
+
+    const visible = list.slice(0, state.pageSize);
+    $('loadMoreWrap').style.display = list.length > visible.length ? 'block' : 'none';
+
+    if (!visible.length && !hero) {
+      const jumps = [];
+      ['sell', 'flat', 'request', 'nearby'].forEach((t) => {
+        if (t !== state.tab) {
+          const c = filterItemsForTab(t, true).length;
+          if (c > 0) jumps.push('<button type="button" class="outline-btn" data-jump-tab="' + t + '">View ' + c + ' in ' + TAB_KEY_MAP[t] + ' &rarr;</button>');
+        }
+      });
+      const isFiltered = Boolean(state.q || state.sub !== 'All');
+      grid.innerHTML = '<div class="empty-box">' +
+        '<h3 class="empty-title">' + (isFiltered ? 'No matching listings here' : ('Be the first to post in ' + TAB_KEY_MAP[state.tab])) + '</h3>' +
+        '<p class="empty-sub">' + (isFiltered ? 'Try clearing your filter or check another tab below.' : '100% free, zero brokerage, takes 30 seconds.') + '</p>' +
+        '<div class="empty-actions">' + jumps.join('') +
+          (isFiltered ? '<button type="button" class="outline-btn" id="clearAllFiltersBtn">Reset Filters</button>' : '<button type="button" class="outline-btn" id="emptyPostBtn">+ Post Free Listing</button>') +
+        '</div></div>';
+      return;
+    }
+
+    const infeedPool = getInfeedPartnersForTab(state.tab, hero ? hero.id : '');
+    const maxAds = visible.length < 2 ? 0 : (visible.length < 6 ? 1 : Math.floor(visible.length / 4));
+    let adIdx = 0;
+    let html = hero ? buildPartnerCardHtml(hero, true) : '';
+
+    visible.forEach((it, idx) => {
+      html += buildPostCardHtml(it);
+      if (adIdx < maxAds && adIdx < infeedPool.length && ((idx === 1 && maxAds === 1) || (idx > 0 && (idx + 1) % 4 === 0))) {
+        html += buildPartnerCardHtml(infeedPool[adIdx++], false, 'Verified Local');
+      }
+    });
+    grid.innerHTML = html;
+  }
+
+  function renderAll() {
+    renderQuickChips();
+    updateTabCounts();
+    renderSubfilters();
+    renderFeed();
+  }
+
+  /* DEEP LINK HANDLING */
+  function applyDeepLinkIfPresent() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (!id) return;
+    state.deepLinkId = id;
+    const found = state.items.find((x) => x.id === id);
+    const banner = $('deepLinkBanner');
+    if (found) {
+      state.tab = found.postType || 'sell';
+      state.sub = 'All';
+      $('deepLinkMsg').textContent = 'Showing shared listing: ' + found.title;
+      banner.className = 'status-banner deeplink';
+    } else if (!state.loading) {
+      state.deepLinkId = null;
+      $('deepLinkMsg').textContent = 'This shared listing was marked Sold or expired \u2014 browse similar listings below.';
+      banner.className = 'status-banner deeplink';
+    }
+  }
+
+  /* POST MODAL LOGIC */
+  let activePostType = 'sell';
+  function populatePostCats() {
+    const sel = $('fCategory');
+    const cats = activePostType === 'sell' ? BUY_CATS.slice(1)
+      : activePostType === 'request' ? REQ_CATS.slice(1) : ['Flats & PGs'];
+    sel.innerHTML = cats.map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
+    $('catWrap').style.display = activePostType === 'flat' ? 'none' : 'block';
+    $('condWrap').style.display = activePostType === 'sell' ? 'block' : 'none';
+    $('flatExtraFields').style.display = activePostType === 'flat' ? 'block' : 'none';
+    $('flatLocWarn').style.display = activePostType === 'flat' ? 'block' : 'none';
+    $('flatPrivNudge').style.display = activePostType === 'flat' ? 'block' : 'none';
+    $('photoWrap').style.display = activePostType === 'request' ? 'none' : 'block';
+    $('titleLabel').textContent = activePostType === 'flat' ? 'Flat / Room Title *' : (activePostType === 'request' ? 'What Are You Looking For? *' : 'Item Title *');
+    $('priceLabel').textContent = activePostType === 'flat' ? 'Monthly Rent (\u20B9) *' : (activePostType === 'request' ? 'Max Budget (\u20B9, optional)' : 'Price (\u20B9) *');
+    $('fTitle').placeholder = activePostType === 'flat' ? 'e.g. 1 Room in 2BHK Abode Valley (No Brokerage)' : (activePostType === 'request' ? 'e.g. Looking for Casio fx-991EX Calculator' : 'e.g. Symphony Diet 12T Air Cooler');
+  }
+
+  function makeRandomCode() {
+    const words = ['blue', 'ktr', 'sky', 'mint', 'star', 'nova', 'pine'];
+    return words[Math.floor(Math.random() * words.length)] + String(1000 + Math.floor(Math.random() * 9000));
+  }
+
+  function resetPostForm() {
+    $('postForm').reset();
+    $('postForm').style.display = 'block';
+    $('postSuccessView').style.display = 'none';
+    activePostType = state.tab === 'flat' ? 'flat' : (state.tab === 'request' ? 'request' : 'sell');
+    document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.ptype === activePostType));
+    populatePostCats();
+    document.querySelectorAll('#postChToggles .ch-toggle').forEach((b) => {
+      const on = b.dataset.ch === 'wa';
+      b.classList.toggle('active', on);
+      const box = document.querySelector('[data-ch-box="' + b.dataset.ch + '"]');
+      if (box) box.style.display = on ? 'block' : 'none';
+    });
+    $('fRemoveCode').value = makeRandomCode();
+  }
+
+  $('locPickers').innerHTML = LOC_CHIPS.map((l) => '<button type="button" class="pick-chip" data-loc="' + escapeHtml(l) + '">' + escapeHtml(l) + '</button>').join('');
+  $('bizCat').innerHTML = NEARBY_CATS.slice(1).map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
+
+  $('openPostBtn').addEventListener('click', () => { resetPostForm(); openModal('postModal'); });
+  $('genCodeBtn').addEventListener('click', () => { $('fRemoveCode').value = makeRandomCode(); });
+
+  document.querySelectorAll('.seg-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activePostType = btn.dataset.ptype;
+      document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      populatePostCats();
+    });
+  });
+
+  $('locPickers').addEventListener('click', (e) => {
+    const chip = e.target.closest('.pick-chip');
+    if (chip) $('fLocation').value = chip.dataset.loc;
+  });
+
+  $('postChToggles').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ch-toggle');
+    if (!btn) return;
+    btn.classList.toggle('active');
+    const box = document.querySelector('[data-ch-box="' + btn.dataset.ch + '"]');
+    if (box) box.style.display = btn.classList.contains('active') ? 'block' : 'none';
+  });
+
+  $('postForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('submitPostBtn');
+    const contacts = {};
+    document.querySelectorAll('#postChToggles .ch-toggle.active').forEach((b) => {
+      const ch = b.dataset.ch;
+      let val = cleanContactInput($('ch' + ch[0].toUpperCase() + ch.slice(1)).value);
+      if (ch === 'wa') {
+        val = val.replace(/\D/g, '');
+        if (val.length === 12 && val.startsWith('91')) val = val.slice(2);
+      } else if (ch === 'ig' || ch === 'tg') {
+        val = val.replace(/^@+/, '');
+      }
+      if (val) contacts[ch] = val;
+    });
+    if (!Object.keys(contacts).length) { toast('Add at least 1 valid contact channel.'); return; }
+
+    const removeCode = cleanContactInput($('fRemoveCode').value);
+    if (removeCode.length < 4) { toast('Remove code must be at least 4 characters.'); return; }
+
+    btn.disabled = true; btn.textContent = 'Submitting...';
+    try {
+      const payload = {
+        action: 'submitItem',
+        postType: activePostType,
+        title: $('fTitle').value.trim(),
+        category: activePostType === 'flat' ? 'Flats & PGs' : $('fCategory').value,
+        condition: activePostType === 'sell' ? $('fCondition').value : '',
+        price: Number($('fPrice').value) || 0,
+        location: $('fLocation').value.trim(),
+        description: $('fDesc').value.trim(),
+        sharingType: activePostType === 'flat' ? $('fSharing').value : '',
+        genderPref: activePostType === 'flat' ? $('fGender').value : '',
+        furnishing: activePostType === 'flat' ? $('fFurnish').value : '',
+        moveIn: activePostType === 'flat' ? $('fMoveIn').value : '',
+        photoLink: activePostType === 'request' ? '' : $('fPhoto').value.trim(),
+        contacts: contacts,
+        removeCode: removeCode
+      };
+      const res = await apiPost(payload);
+      if (!res.ok) { toast(res.error || 'Could not submit.'); return; }
+      $('postForm').style.display = 'none';
+      $('postSuccessView').style.display = 'block';
+      $('savedCodeDisplay').textContent = removeCode;
+      $('waSaveCodeLink').href = 'https://wa.me/?text=' + encodeURIComponent('My KTR360 Secret Remove Code for "' + payload.title + '": ' + removeCode);
+      toast('Submitted! Save your remove code.');
+    } catch (_) {
+      toast('Network error. Please retry.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Submit for Quick Review';
+    }
+  });
+
+  $('copyCodeSuccessBtn').addEventListener('click', () => copyText($('savedCodeDisplay').textContent, 'Remove code copied!'));
+  $('donePostSuccessBtn').addEventListener('click', () => { closeModal('postModal'); loadPublicData(); });
+
+  /* MARK SOLD */
+  $('soldForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('confirmSoldBtn');
+    btn.disabled = true; btn.textContent = 'Updating...';
+    try {
+      const res = await apiPost({ action: 'markSold', id: $('soldItemId').value, removeCode: $('soldCodeInput').value.trim() });
+      if (!res.ok) { toast(res.error || 'Incorrect code.'); return; }
+      toast('Marked Sold & contact wiped!');
+      closeModal('soldModal');
+      loadPublicData();
+    } catch (_) {
+      toast('Network error. Retry.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Confirm Sold & Wipe Contact';
+    }
+  });
+
+  /* REPORT & ACTIVE RATE LIMITER */
+  function canReportPost(id) {
+    const rep = loadJson(LS_REPORTED, []);
+    if (rep.includes(id)) { toast('You already reported this listing.'); return false; }
+    const now = Date.now();
+    const ts = loadJson(LS_REPORT_TS, []).filter((t) => now - t < 600000);
+    if (ts.length >= 2) { toast('Report limit: max 2 reports per 10 mins.'); return false; }
+    rep.push(id); ts.push(now);
+    saveJson(LS_REPORTED, rep.slice(-40));
+    saveJson(LS_REPORT_TS, ts);
+    return true;
+  }
+
+  $('submitReportBtn').addEventListener('click', async () => {
+    const id = $('reportItemId').value;
+    if (!canReportPost(id)) return;
+    const btn = $('submitReportBtn');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      const res = await apiPost({ action: 'flagItem', id: id, urgent: false, reason: $('reportReason').value });
+      toast(res.ok ? 'Report submitted. Thank you!' : (res.error || 'Limit reached.'));
+      closeModal('reportModal');
+      if (res.autoHidden) loadPublicData();
+    } catch (_) { toast('Network error.'); }
+    finally { btn.disabled = false; btn.textContent = 'Submit Report'; }
+  });
+
+  $('urgentReportBtn').addEventListener('click', async () => {
+    const id = $('reportItemId').value;
+    const title = $('reportItemTitle').textContent;
+    const msg = 'URGENT KTR360 TAKEDOWN: Post ID ' + id + ' ("' + title + '") contains an unauthorized number/handle. Please delete immediately.';
+    try {
+      fetch(state.scriptUrl, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'flagItem', id: id, urgent: true, reason: 'Unauthorized phone/handle' })
+      }).catch(() => {});
+    } catch (_) {}
+    await copyText(msg, 'Post ID copied — paste in DM!');
+    const url = CONFIG.bizWhatsapp
+      ? 'https://wa.me/' + CONFIG.bizWhatsapp + '?text=' + encodeURIComponent(msg)
+      : 'https://instagram.com/' + CONFIG.igHandle;
+    closeModal('reportModal');
+    openExternal(url);
+  });
+
+  /* SHORTLIST */
+  function renderSavedModal() {
+    const items = state.items.filter((x) => state.savedIds.includes(x.id));
+    $('savedTopActions').style.display = items.length ? 'flex' : 'none';
+    if (!items.length) {
+      $('savedListWrap').innerHTML = '<div class="empty-box"><div class="empty-title">No saved listings yet</div><p class="empty-sub">Tap the heart on any item or flat to compare later.</p></div>';
+      return;
+    }
+    $('savedListWrap').innerHTML = '<div style="display:flex;flex-direction:column;gap:10px">' + items.map((it) => buildPostCardHtml(it)).join('') + '</div>';
+  }
+
+  $('openSavedBtn').addEventListener('click', () => { renderSavedModal(); openModal('savedModal'); });
+  $('clearSavedBtn').addEventListener('click', () => { state.savedIds = []; saveJson(LS_SAVED, []); updateSavedBadge(); renderSavedModal(); renderFeed(); });
+  $('waExportSavedBtn').addEventListener('click', () => {
+    const items = state.items.filter((x) => state.savedIds.includes(x.id));
+    if (!items.length) return;
+    const base = window.location.origin + window.location.pathname;
+    const lines = ['My Saved KTR360 Shortlist:', ''];
+    items.forEach((it, i) => lines.push((i + 1) + '. ' + it.title + ' (' + formatINR(it.price) + ') - ' + it.location + '\n' + base + '?id=' + encodeURIComponent(it.id)));
+    openExternal('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')));
+  });
+
+  /* BUSINESS INQUIRY, SHARE BOARD & RULES */
+  $('openBizBtn').addEventListener('click', () => openModal('bizModal'));
+  $('openRulesBtn').addEventListener('click', () => openModal('rulesModal'));
+  $('shareBoardBtn').addEventListener('click', () => shareUrl(window.location.origin + window.location.pathname, 'KTR360 — Potheri & KTR Noticeboard', 'Check out KTR360 — zero-brokerage local noticeboard for Potheri, Abode Valley, Estancia & KTR.'));
+
+  $('bizForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = 'Hi KTR360! I want the Free 7-Day Tracked Trial.\nBusiness: ' + $('bizName').value.trim() +
+      '\nCategory: ' + $('bizCat').value +
+      '\nArea: ' + ($('bizLoc').value.trim() || 'Potheri / KTR') +
+      '\nOffer: ' + ($('bizOffer').value.trim() || 'Standard services');
+    await copyText(msg, 'Inquiry copied — paste in DM!');
+    const url = CONFIG.bizWhatsapp
+      ? 'https://wa.me/' + CONFIG.bizWhatsapp + '?text=' + encodeURIComponent(msg)
+      : 'https://instagram.com/' + CONFIG.igHandle;
+    closeModal('bizModal');
+    openExternal(url);
+  });
+
+  async function shareUrl(url, title, text) {
+    if (navigator.share) {
+      try { await navigator.share({ title: title, text: text, url: url }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    copyText(url, 'Link copied — paste anywhere!');
+  }
+
+  /* GLOBAL DELEGATED CLICK HANDLERS */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+
+    const pClick = t.closest('[data-partner-click]');
+    if (pClick) trackPartnerClick(pClick.dataset.partnerClick);
+
+    const callEl = t.closest('[data-call-num]');
+    if (callEl && window.matchMedia('(pointer: fine)').matches) {
+      e.preventDefault();
+      copyText(callEl.dataset.callNum, 'Phone number copied: ' + callEl.dataset.callNum);
+      return;
+    }
+
+    const copyCode = t.closest('[data-copy-code]');
+    if (copyCode) { copyText(copyCode.dataset.copyCode, 'Code copied: ' + copyCode.dataset.copyCode); return; }
+
+    const rmBtn = t.closest('.read-more-btn');
+    if (rmBtn) {
+      const desc = rmBtn.previousElementSibling;
+      if (desc) {
+        const exp = desc.classList.toggle('clamped');
+        rmBtn.textContent = exp ? 'Read more' : 'Show less';
+      }
+      return;
+    }
+
+    const saveBtn = t.closest('[data-save-id]');
+    if (saveBtn) {
+      const id = saveBtn.dataset.saveId;
+      if (state.savedIds.includes(id)) { state.savedIds = state.savedIds.filter((x) => x !== id); toast('Removed from Shortlist'); }
+      else { state.savedIds.push(id); toast('Saved to Shortlist'); }
+      saveJson(LS_SAVED, state.savedIds);
+      updateSavedBadge();
+      renderFeed();
+      if ($('savedModal').classList.contains('open')) renderSavedModal();
+      return;
+    }
+
+    const soldBtn = t.closest('[data-sold-id]');
+    if (soldBtn) {
+      const it = state.items.find((x) => x.id === soldBtn.dataset.soldId);
+      if (it) {
+        $('soldItemId').value = it.id;
+        $('soldItemTitle').textContent = it.title;
+        $('soldCodeInput').value = '';
+        openModal('soldModal');
+      }
+      return;
+    }
+
+    const repBtn = t.closest('[data-report-id]');
+    if (repBtn) {
+      const it = state.items.find((x) => x.id === repBtn.dataset.reportId);
+      if (it) {
+        $('reportItemId').value = it.id;
+        $('reportItemTitle').textContent = it.title;
+        openModal('reportModal');
+      }
+      return;
+    }
+
+    const shBtn = t.closest('[data-share-id]');
+    if (shBtn) {
+      const it = state.items.find((x) => x.id === shBtn.dataset.shareId);
+      if (it) {
+        const url = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(it.id);
+        shareUrl(url, it.title + ' — KTR360', it.title + ' (' + formatINR(it.price) + ') in ' + it.location + ' on KTR360');
+      }
+      return;
+    }
+
+    const shP = t.closest('[data-share-partner]');
+    if (shP) {
+      shareUrl(window.location.origin + window.location.pathname, shP.dataset.sharePartner + ' on KTR360', 'Check out ' + shP.dataset.sharePartner + ' on KTR360 Potheri Noticeboard');
+      return;
+    }
+
+    const jumpBtn = t.closest('[data-jump-tab]');
+    if (jumpBtn) { state.tab = jumpBtn.dataset.jumpTab; state.sub = 'All'; state.pageSize = 12; renderAll(); return; }
+
+    if (t.id === 'clearAllFiltersBtn') { state.q = ''; state.sub = 'All'; $('searchInput').value = ''; $('searchClearBtn').classList.remove('visible'); renderAll(); return; }
+    if (t.id === 'emptyPostBtn') { resetPostForm(); openModal('postModal'); return; }
+    if (t.id === 'emptyBizBtn') { openModal('bizModal'); return; }
+  });
+
+  /* CONTROLS EVENTS */
+  $('searchInput').addEventListener('input', (e) => {
+    state.q = e.target.value;
+    state.pageSize = 12;
+    $('searchClearBtn').classList.toggle('visible', Boolean(state.q));
+    renderAll();
+  });
+  $('searchClearBtn').addEventListener('click', () => {
+    state.q = ''; $('searchInput').value = ''; $('searchClearBtn').classList.remove('visible'); renderAll();
+  });
+  $('quickChipsRow').addEventListener('click', (e) => {
+    const chip = e.target.closest('.quick-chip');
+    if (!chip) return;
+    if (state.q.toLowerCase() === chip.dataset.q.toLowerCase()) { state.q = ''; }
+    else {
+      state.q = chip.dataset.q;
+      if (chip.dataset.qtab) { state.tab = chip.dataset.qtab; state.sub = 'All'; }
+    }
+    $('searchInput').value = state.q;
+    $('searchClearBtn').classList.toggle('visible', Boolean(state.q));
+    state.pageSize = 12;
+    renderAll();
+  });
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => { state.tab = btn.dataset.tab; state.sub = 'All'; state.pageSize = 12; renderAll(); });
+  });
+  $('subfiltersRow').addEventListener('click', (e) => {
+    const p = e.target.closest('.subfilter-pill');
+    if (!p) return;
+    state.sub = p.dataset.sub; state.pageSize = 12; renderSubfilters(); renderFeed();
+  });
+  $('sortTriggerBtn').addEventListener('click', (e) => { e.stopPropagation(); $('sortPopover').classList.toggle('open'); });
+  $('sortPopover').addEventListener('click', (e) => {
+    const opt = e.target.closest('.sort-opt');
+    if (!opt) return;
+    state.sort = opt.dataset.sort;
+    $('sortLabel').textContent = state.sort === 'low' ? 'Low' : (state.sort === 'high' ? 'High' : 'New');
+    document.querySelectorAll('.sort-opt').forEach((o) => o.classList.toggle('active', o === opt));
+    $('sortPopover').classList.remove('open');
+    renderFeed();
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#sortWrap')) $('sortPopover').classList.remove('open'); });
+  $('loadMoreBtn').addEventListener('click', () => { state.pageSize += 12; renderFeed(); });
+  $('retryLoadBtn').addEventListener('click', loadPublicData);
+  $('clearDeepLinkBtn').addEventListener('click', () => {
+    state.deepLinkId = null;
+    $('deepLinkBanner').className = 'status-banner';
+    try { history.replaceState({}, '', window.location.pathname); } catch (_) {}
+    renderAll();
+  });
+
+  window.addEventListener('scroll', () => { $('backTopBtn').classList.toggle('visible', window.scrollY > 420); }, { passive: true });
+  $('backTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* HIDDEN ADMIN TRIGGERS (0.7s LONG-PRESS, 5 RAPID TAPS, ?admin=1, FOOTER LOCK, ALT+SHIFT+K) */
+  let pressTimer = null, tapCount = 0, tapReset = null;
+  const brand = $('brandTrigger');
+  brand.addEventListener('pointerdown', () => { pressTimer = setTimeout(() => openAdmin(), 700); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => brand.addEventListener(ev, () => clearTimeout(pressTimer)));
+  brand.addEventListener('click', () => {
+    tapCount++;
+    clearTimeout(tapReset);
+    if (tapCount >= 5) { tapCount = 0; openAdmin(); return; }
+    tapReset = setTimeout(() => { tapCount = 0; }, 1400);
+  });
+  $('footerLockBtn').addEventListener('click', openAdmin);
+
+  function openAdmin() {
+    openModal('adminModal');
+    if (state.adminPass) {
+      $('admLoginView').style.display = 'none';
+      $('admDashWrap').style.display = 'flex';
+      renderAdminTab();
+    } else {
+      $('admLoginView').style.display = 'block';
+      $('admDashWrap').style.display = 'none';
+      $('admPassInput').value = '';
+      setTimeout(() => $('admPassInput').focus(), 80);
+    }
+  }
+
+  async function adminSync() {
+    const res = await apiPost({ action: 'adminSync', password: state.adminPass });
+    if (!res.ok) return res;
+    state.adminItems = Array.isArray(res.items) ? res.items : [];
+    state.adminPartners = Array.isArray(res.partners) ? res.partners : [];
+    $('admSubtitle').textContent = 'Connected \u2022 ' + state.adminItems.length + ' posts \u2022 ' + state.adminPartners.length + ' partners';
+    return res;
+  }
+
+  $('admLoginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('admLoginBtn');
+    const pw = $('admPassInput').value;
+    btn.disabled = true; btn.textContent = 'Verifying...';
+    state.adminPass = pw;
+    try {
+      const res = await adminSync();
+      if (!res.ok) {
+        state.adminPass = '';
+        toast(res.error || 'Wrong password.');
+        return;
+      }
+      $('admLoginView').style.display = 'none';
+      $('admDashWrap').style.display = 'flex';
+      renderAdminTab();
+      toast('Admin unlocked!');
+    } catch (_) {
+      state.adminPass = '';
+      toast('Could not reach backend.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Unlock Dashboard';
+    }
+  });
+
+  document.querySelectorAll('.adm-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.admTab = btn.dataset.atab;
+      document.querySelectorAll('.adm-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      renderAdminTab();
+    });
+  });
+
+  function showInfoDialog(title, text, showCopy) {
+    $('infoTitle').textContent = title;
+    $('infoBody').textContent = text;
+    state.infoDraftText = text;
+    $('infoCopyBtn').style.display = showCopy ? 'inline-flex' : 'none';
+    openModal('infoModal');
+  }
+  $('infoCopyBtn').addEventListener('click', () => copyText(state.infoDraftText, 'Draft copied to clipboard!'));
+
+  function isBrokerLikely(it) {
+    const txt = (it.title + ' ' + it.description).toLowerCase();
+    return /(broker|brokerage|commission|agent|consultancy|multiple rooms|limited beds|vacancy available)/i.test(txt);
+  }
+
+  function trialBadgeHtml(expStr) {
+    if (!expStr) return '';
+    const d = new Date(expStr + 'T23:59:59');
+    if (isNaN(d.getTime())) return '';
+    const days = Math.ceil((d.getTime() - Date.now()) / 86400000);
+    if (days < 0) return '<span class="badge-pill" style="background:var(--rose-50);color:#b91c1c">EXPIRED</span>';
+    if (days <= 3) return '<span class="badge-pill" style="background:var(--amber-50);color:#b45309">Ends in ' + days + 'd</span>';
+    return '<span class="badge-pill" style="background:var(--emerald-50);color:#047857">' + days + 'd left</span>';
+  }
+
+  function renderAdminTab() {
+    const body = $('admTabBody');
+    if (state.admTab === 'posts') {
+      const counts = { PENDING: 0, LIVE: 0, HIDDEN: 0, SOLD: 0 };
+      state.adminItems.forEach((x) => { if (counts[x.status] !== undefined) counts[x.status]++; });
+      const rows = state.adminItems.filter((x) => x.status === state.admPostFilter).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const pills = ['PENDING', 'LIVE', 'HIDDEN', 'SOLD'].map((st) =>
+        '<button type="button" class="subfilter-pill' + (state.admPostFilter === st ? ' active' : '') + '" data-apf="' + st + '">' + st + ' (' + counts[st] + ')</button>'
+      ).join('');
+      const cards = rows.length ? rows.map((it) =>
+        '<div class="adm-card">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
+            '<div><div style="font-weight:800;font-size:14.5px">' + escapeHtml(it.title) + '</div>' +
+            '<div style="font-size:12px;color:var(--ink-500);margin-top:2px">' + escapeHtml(String(it.postType || '').toUpperCase()) + ' &bull; ' + formatINR(it.price) + ' &bull; ' + escapeHtml(it.location) + ' &bull; ' + timeAgo(it.createdAt) + '</div></div>' +
+            '<span class="badge-pill" style="background:' + (it.status === 'LIVE' ? 'var(--emerald-50)' : 'var(--amber-50)') + ';color:' + (it.status === 'LIVE' ? '#047857' : '#b45309') + '">' + escapeHtml(it.status) + '</span>' +
+          '</div>' +
+          (isBrokerLikely(it) ? '<div style="margin-top:6px;font-size:11.5px;font-weight:700;color:#b45309;background:var(--amber-50);padding:5px 8px;border-radius:7px">&#9888; Commercial / Broker phrasing detected &mdash; consider pitching Nearby slot</div>' : '') +
+          (it.flags ? '<div style="margin-top:5px;font-size:11.5px;font-weight:700;color:#b91c1c">Flags: ' + it.flags + '</div>' : '') +
+          '<div style="font-size:12.5px;color:var(--ink-700);margin-top:7px">' + escapeHtml(it.description) + '</div>' +
+          '<div style="font-size:12px;color:var(--ink-500);margin-top:5px"><strong>Contact:</strong> ' + escapeHtml(it.contactValue) + '</div>' +
+          '<div class="adm-actions">' +
+            (it.status !== 'LIVE' ? '<button type="button" class="tint-btn green" data-adm-act="approve" data-id="' + escapeHtml(it.id) + '">Approve Live</button>' : '') +
+            '<button type="button" class="tint-btn slate" data-adm-act="edit" data-id="' + escapeHtml(it.id) + '">Edit</button>' +
+            (it.status === 'LIVE' ? '<button type="button" class="tint-btn amber" data-adm-act="hide" data-id="' + escapeHtml(it.id) + '">Hide</button>' : '') +
+            (it.status !== 'SOLD' ? '<button type="button" class="tint-btn blue" data-adm-act="sold" data-id="' + escapeHtml(it.id) + '">Mark Sold</button>' : '') +
+            '<button type="button" class="tint-btn blue" data-adm-act="aicheck" data-id="' + escapeHtml(it.id) + '">&#10024; AI Check</button>' +
+            '<button type="button" class="tint-btn red" data-adm-act="delete" data-id="' + escapeHtml(it.id) + '">Delete</button>' +
+          '</div>' +
+        '</div>'
+      ).join('') : '<div class="empty-box"><div class="empty-title">No ' + state.admPostFilter + ' posts</div></div>';
+
+      body.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' + pills + '</div>' +
+        '<button type="button" class="tint-btn slate" id="admRefreshBtn">&#8635; Sync</button></div>' + cards;
+      return;
+    }
+
+    if (state.admTab === 'partners') {
+      const totalClicks = state.adminPartners.reduce((s, p) => s + (Number(p.clicks) || 0), 0);
+      const activeCnt = state.adminPartners.filter((p) => p.active).length;
+      const bizOpts = NEARBY_CATS.slice(1).map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
+      const pCards = state.adminPartners.length ? state.adminPartners.map((p) => {
+        const parts = String(p.targetCategory || 'All|Local Services').split('|');
+        const tFeed = parts[0] || 'All';
+        const tBiz = parts[1] || '';
+        return '<div class="adm-card">' +
+          '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">' +
+            '<div style="min-width:0">' +
+              '<div style="font-weight:800;font-size:15px">' + escapeHtml(p.name) + '</div>' +
+              '<div style="font-size:12px;color:var(--ink-500);margin-top:2px">' + escapeHtml(p.code) + ' &bull; ' + escapeHtml(String(p.placement || '').toUpperCase()) + ' (' + escapeHtml(tFeed) + ') &bull; ' + escapeHtml(tBiz) + '</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
+                '<span class="badge-pill" style="background:' + (p.active ? 'var(--emerald-50)' : '#f1f5f9') + ';color:' + (p.active ? '#047857' : 'var(--ink-500)') + '">' + (p.active ? 'ACTIVE' : 'PAUSED') + '</span>' +
+                trialBadgeHtml(p.expiresAt) +
+              '</div>' +
+            '</div>' +
+            '<div style="text-align:right;flex-shrink:0"><div style="font-size:22px;font-weight:800;color:var(--emerald-600);line-height:1">' + (Number(p.clicks) || 0) + '</div><div style="font-size:11px;font-weight:700;color:var(--ink-500)">clicks</div></div>' +
+          '</div>' +
+          '<div class="adm-actions">' +
+            '<button type="button" class="tint-btn slate" data-p-act="edit" data-id="' + escapeHtml(p.id) + '">Edit</button>' +
+            '<button type="button" class="tint-btn amber" data-p-act="toggle" data-id="' + escapeHtml(p.id) + '">' + (p.active ? 'Pause' : 'Activate') + '</button>' +
+            '<button type="button" class="tint-btn green" data-p-act="report" data-id="' + escapeHtml(p.id) + '">Copy Click Report</button>' +
+            '<button type="button" class="tint-btn blue" data-p-act="pitch" data-id="' + escapeHtml(p.id) + '">&#10024; AI Pitch</button>' +
+            '<button type="button" class="tint-btn red" data-p-act="delete" data-id="' + escapeHtml(p.id) + '">Delete</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') : '<div class="empty-box"><div class="empty-title">No partners yet</div><p class="empty-sub">Tap "+ Add Partner" above to list your first 5 Potheri trial businesses.</p></div>';
+
+      body.innerHTML =
+        '<div class="kpi-grid">' +
+          '<div class="kpi-card mint"><div class="kpi-val">' + totalClicks + '</div><div class="kpi-lbl">Total Partner Clicks</div></div>' +
+          '<div class="kpi-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+            '<div><div class="kpi-val">' + activeCnt + '</div><div class="kpi-lbl">Active Partners</div></div>' +
+            '<button type="button" class="tint-btn green" id="togglePartnerDrawerBtn">' + (state.partnerDrawerOpen ? 'Close Form' : '+ Add Partner') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="partnerDrawer" style="display:' + (state.partnerDrawerOpen ? 'block' : 'none') + ';margin-bottom:14px" class="sec-block">' +
+          '<div class="sec-title">' + (state.editingPartnerId ? 'Edit Partner' : 'Add Local Partner') + '</div>' +
+          '<div style="display:flex;gap:8px;margin-bottom:10px">' +
+            '<input type="text" class="input" id="pNotes" placeholder="Paste rough WhatsApp/shop notes for AI Polish">' +
+            '<button type="button" class="tint-btn blue" id="aiPolishBtn" style="flex-shrink:0">&#10024; Polish</button>' +
+          '</div>' +
+          '<form id="partnerForm">' +
+            '<div class="form-grid-2">' +
+              '<div class="form-group"><input type="text" class="input" id="pName" placeholder="Business Name *" required></div>' +
+              '<div class="form-group"><input type="text" class="input" id="pCode" placeholder="Code (e.g. KTR-PG)" required></div>' +
+            '</div>' +
+            '<div class="form-group"><input type="text" class="input" id="pTagline" placeholder="Headline Offer (e.g. Zero Deposit + Free Wi-Fi)"></div>' +
+            '<div class="form-group"><textarea class="textarea" id="pDesc" placeholder="Short crisp partner description..." style="min-height:68px"></textarea></div>' +
+            '<div class="form-grid-2">' +
+              '<div class="form-group"><input type="text" class="input" id="pLoc" placeholder="Landmark / Area"></div>' +
+              '<div class="form-group"><input type="date" class="input" id="pExp" title="Trial / Paid Expiry Date"></div>' +
+            '</div>' +
+            '<div class="form-grid-2">' +
+              '<div class="form-group"><select class="select" id="pPlace">' +
+                '<option value="nearby">Nearby Verified (\u20B91.5k-3k)</option>' +
+                '<option value="infeed">In-Feed Verified Local (\u20B93.5k-7.5k)</option>' +
+                '<option value="hero">&#9733; Featured #1 Slot (\u20B92k-10k)</option>' +
+              '</select></div>' +
+              '<div class="form-group"><select class="select" id="pFeedTarget">' +
+                '<option value="Flats">Target: Flats Tab</option>' +
+                '<option value="Buy">Target: Buy Tab</option>' +
+                '<option value="Nearby">Target: Nearby Tab</option>' +
+                '<option value="Requests">Target: Requests Tab</option>' +
+                '<option value="All">Target: All 4 Tabs (Takeover)</option>' +
+              '</select></div>' +
+            '</div>' +
+            '<div class="form-group"><select class="select" id="pBizCat">' + bizOpts + '</select></div>' +
+            '<label class="form-label">Contact Channels (Tap to Toggle)</label>' +
+            '<div class="ch-toggles" id="pChToggles">' +
+              '<button type="button" class="ch-toggle active" data-pch="wa">WA</button>' +
+              '<button type="button" class="ch-toggle" data-pch="ig">IG</button>' +
+              '<button type="button" class="ch-toggle" data-pch="tg">TG</button>' +
+              '<button type="button" class="ch-toggle" data-pch="call">Call</button>' +
+              '<button type="button" class="ch-toggle" data-pch="link">Link</button>' +
+            '</div>' +
+            '<div id="pChInputs">' +
+              '<div class="form-group" data-pch-box="wa"><input type="tel" class="input" id="pchWa" placeholder="10-digit WhatsApp number"></div>' +
+              '<div class="form-group" data-pch-box="ig" style="display:none"><input type="text" class="input" id="pchIg" placeholder="Instagram username"></div>' +
+              '<div class="form-group" data-pch-box="tg" style="display:none"><input type="text" class="input" id="pchTg" placeholder="Telegram username"></div>' +
+              '<div class="form-group" data-pch-box="call" style="display:none"><input type="tel" class="input" id="pchCall" placeholder="10-digit Call phone number"></div>' +
+              '<div class="form-group" data-pch-box="link" style="display:none"><input type="url" class="input" id="pchLink" placeholder="https://maps.google.com/... or website"></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px">' +
+              '<button type="submit" class="primary-btn" id="savePartnerBtn">Save Partner</button>' +
+              (state.editingPartnerId ? '<button type="button" class="outline-btn" id="cancelEditPartnerBtn">Cancel</button>' : '') +
+            '</div>' +
+          '</form>' +
+        '</div>' + pCards;
+      if (state.editingPartnerId) populatePartnerForm(state.editingPartnerId);
+      return;
+    }
+
+    if (state.admTab === 'settings') {
+      body.innerHTML =
+        '<div class="sec-block indigo">' +
+          '<div class="sec-title">0. Full Site Health Check</div>' +
+          '<p style="font-size:12.5px;color:var(--ink-700);margin:0 0 10px">Checks salted SHA-256 auth, Gemini key, Telegram bot, Gmail, /exec URL, and live links.</p>' +
+          '<button type="button" class="primary-btn sky" id="runHealthBtn">Run Live Diagnostics</button>' +
+          '<div id="healthOut" style="margin-top:10px;font-size:12.5px"></div>' +
+        '</div>' +
+        '<div class="sec-block">' +
+          '<div class="sec-title">1. Set Your Strong Password (Salted SHA-256)</div>' +
+          '<p style="font-size:12.5px;color:var(--ink-500);margin:0 0 10px">Run this once right after launch to upgrade your temporary password to salted SHA-256 and wipe the plaintext property automatically.</p>' +
+          '<div style="display:flex;gap:8px;margin-bottom:10px">' +
+            '<input type="password" class="input" id="newPassInput" placeholder="7+ chars: 3 letters, 3 numbers, 1 symbol">' +
+            '<button type="button" class="outline-btn" id="toggleNewPassBtn" style="flex-shrink:0;border-radius:11px">Show</button>' +
+          '</div>' +
+          '<button type="button" class="primary-btn emerald" id="saveNewPassBtn">Upgrade &amp; Save Password</button>' +
+        '</div>' +
+        '<div class="sec-block">' +
+          '<div class="sec-title">2. Connected Google Sheet Backend</div>' +
+          '<div class="form-group"><input type="url" class="input" id="execUrlInput" value="' + escapeHtml(state.scriptUrl) + '"></div>' +
+          '<div style="display:flex;gap:8px">' +
+            '<button type="button" class="outline-btn" id="saveExecBtn">Update URL</button>' +
+            '<button type="button" class="outline-btn" id="lockAdminBtn">Lock Admin</button>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    if (state.admTab === 'qr') {
+      const liveUrl = window.location.protocol.startsWith('http') ? (window.location.origin + window.location.pathname) : CONFIG.siteUrl;
+      const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(liveUrl);
+      body.innerHTML =
+        '<div class="form-group"><label class="form-label">Live Board URL for QR Poster</label>' +
+          '<div style="display:flex;gap:8px"><input type="url" class="input" id="qrUrlInput" value="' + escapeHtml(liveUrl) + '">' +
+          '<button type="button" class="outline-btn" id="refreshQrBtn">Update</button></div>' +
+        '</div>' +
+        '<div class="qr-poster">' +
+          '<div style="font-size:12px;font-weight:700;color:#38bdf8;letter-spacing:0.08em">POTHERI &bull; ABODE &bull; ESTANCIA &bull; KTR</div>' +
+          '<h3 style="margin:6px 0 4px;font-size:26px;font-weight:800">KTR360</h3>' +
+          '<div style="font-size:13px;color:#cbd5e1">100% Free &bull; Zero Brokerage &bull; Direct Local Deals</div>' +
+          '<div class="qr-frame"><img id="qrImg" src="' + escapeHtml(qrSrc) + '" width="190" height="190" alt="KTR360 QR Code" referrerpolicy="no-referrer" style="display:block"></div>' +
+          '<div style="font-size:12.5px;color:#94a3b8;word-break:break-all" id="qrUrlText">' + escapeHtml(liveUrl) + '</div>' +
+          '<div style="margin-top:8px;font-size:12px;color:#10b981;font-weight:700">Screenshot this card for IG Stories &amp; PG Noticeboards</div>' +
+        '</div>';
+    }
+  }
+
+  function populatePartnerForm(id) {
+    const p = state.adminPartners.find((x) => x.id === id);
+    if (!p) return;
+    $('pName').value = p.name || '';
+    $('pCode').value = p.code || '';
+    $('pTagline').value = p.tagline || '';
+    $('pDesc').value = p.description || '';
+    $('pLoc').value = p.location || '';
+    $('pExp').value = p.expiresAt || '';
+    $('pPlace').value = p.placement || 'nearby';
+    const parts = String(p.targetCategory || 'All|Stays & PGs').split('|');
+    $('pFeedTarget').value = parts[0] || 'All';
+    $('pBizCat').value = parts[1] || 'Stays & PGs';
+    const chMap = {};
+    parseChannels(p.whatsapp).forEach((c) => { chMap[c.type] = c.val; });
+    ['wa', 'ig', 'tg', 'call', 'link'].forEach((k) => {
+      const on = Boolean(chMap[k]);
+      const tgl = document.querySelector('#pChToggles [data-pch="' + k + '"]');
+      const box = document.querySelector('[data-pch-box="' + k + '"]');
+      const inp = $('pch' + k[0].toUpperCase() + k.slice(1));
+      if (tgl) tgl.classList.toggle('active', on);
+      if (box) box.style.display = on ? 'block' : 'none';
+      if (inp) inp.value = chMap[k] || '';
+    });
+  }
+
+  /* ADMIN DELEGATED EVENTS */
+  $('admTabBody').addEventListener('click', async (e) => {
+    const t = e.target;
+
+    const apf = t.closest('[data-apf]');
+    if (apf) { state.admPostFilter = apf.dataset.apf; renderAdminTab(); return; }
+
+    if (t.id === 'admRefreshBtn') {
+      t.textContent = 'Syncing...';
+      await adminSync();
+      renderAdminTab();
+      loadPublicData();
+      toast('Synced with Google Sheets!');
+      return;
+    }
+
+    const postAct = t.closest('[data-adm-act]');
+    if (postAct) {
+      const act = postAct.dataset.admAct, id = postAct.dataset.id;
+      const it = state.adminItems.find((x) => x.id === id);
+      if (!it) return;
+      if (act === 'edit') {
+        $('epId').value = it.id; $('editPostIdSub').textContent = it.id;
+        $('epType').value = it.postType || 'sell'; $('epStatus').value = it.status || 'PENDING';
+        $('epTitle').value = it.title || ''; $('epPrice').value = it.price || 0;
+        $('epCat').value = it.category || ''; $('epLoc').value = it.location || '';
+        $('epDesc').value = it.description || '';
+        openModal('editPostModal');
+        return;
+      }
+      if (act === 'aicheck') {
+        postAct.textContent = 'Checking...';
+        const res = await apiPost({ action: 'aiAssist', password: state.adminPass, mode: 'moderatePost', payload: { item: it } });
+        postAct.textContent = '\u2728 AI Check';
+        showInfoDialog('AI Moderation & Profit Radar', res.ok ? res.text : (res.error || 'AI error'), false);
+        return;
+      }
+      postAct.disabled = true;
+      let res;
+      if (act === 'delete') res = await apiPost({ action: 'deleteItem', password: state.adminPass, id: id });
+      else {
+        const nextStatus = act === 'approve' ? 'LIVE' : (act === 'hide' ? 'HIDDEN' : 'SOLD');
+        res = await apiPost({ action: 'saveItem', password: state.adminPass, item: { id: id, status: nextStatus } });
+      }
+      if (res && res.ok) { toast('Updated!'); await adminSync(); renderAdminTab(); loadPublicData(); }
+      else { toast((res && res.error) || 'Action failed'); postAct.disabled = false; }
+      return;
+    }
+
+    if (t.id === 'togglePartnerDrawerBtn') {
+      state.partnerDrawerOpen = !state.partnerDrawerOpen;
+      if (!state.partnerDrawerOpen) state.editingPartnerId = '';
+      renderAdminTab();
+      return;
+    }
+    if (t.id === 'cancelEditPartnerBtn') { state.editingPartnerId = ''; state.partnerDrawerOpen = false; renderAdminTab(); return; }
+
+    const pch = t.closest('[data-pch]');
+    if (pch) {
+      pch.classList.toggle('active');
+      const box = document.querySelector('[data-pch-box="' + pch.dataset.pch + '"]');
+      if (box) box.style.display = pch.classList.contains('active') ? 'block' : 'none';
+      return;
+    }
+
+    if (t.id === 'aiPolishBtn') {
+      const notes = $('pNotes').value.trim();
+      if (!notes) { toast('Paste merchant notes first.'); return; }
+      t.textContent = 'Polishing...'; t.disabled = true;
+      try {
+        const res = await apiPost({ action: 'aiAssist', password: state.adminPass, mode: 'polishPartner', payload: { notes: notes } });
+        if (!res.ok) { toast(res.error || 'AI busy.'); return; }
+        const clean = res.text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        const j = JSON.parse(clean);
+        if (j.name) $('pName').value = j.name;
+        if (j.code) $('pCode').value = j.code;
+        if (j.tagline) $('pTagline').value = j.tagline;
+        if (j.description) $('pDesc').value = j.description;
+        if (j.location) $('pLoc').value = j.location;
+        if (j.placement && ['hero', 'infeed', 'nearby'].includes(j.placement)) $('pPlace').value = j.placement;
+        ['wa', 'ig', 'tg', 'call', 'link'].forEach((k) => {
+          if (j[k]) {
+            const tgl = document.querySelector('#pChToggles [data-pch="' + k + '"]');
+            const box = document.querySelector('[data-pch-box="' + k + '"]');
+            const inp = $('pch' + k[0].toUpperCase() + k.slice(1));
+            if (tgl) tgl.classList.add('active');
+            if (box) box.style.display = 'block';
+            if (inp) inp.value = j[k];
+          }
+        });
+        toast('Polished! Review & Save.');
+      } catch (_) { toast('Could not parse AI output.'); }
+      finally { t.textContent = '\u2728 Polish'; t.disabled = false; }
+      return;
+    }
+
+    const pAct = t.closest('[data-p-act]');
+    if (pAct) {
+      const act = pAct.dataset.pAct, id = pAct.dataset.id;
+      const p = state.adminPartners.find((x) => x.id === id);
+      if (!p) return;
+      if (act === 'edit') { state.editingPartnerId = id; state.partnerDrawerOpen = true; renderAdminTab(); return; }
+      if (act === 'report') {
+        const rep = 'Hi ' + p.name + '! Weekly KTR360 Performance Report:\n\u2022 Live Slot: ' + String(p.placement || '').toUpperCase() +
+          '\n\u2022 Tracking Code: ' + p.code + '\n\u2022 Direct Customer Clicks: ' + (Number(p.clicks) || 0) +
+          '\nLet us know if you would like to update your offer!';
+        copyText(rep, 'Click report copied!');
+        return;
+      }
+      if (act === 'pitch') {
+        pAct.textContent = 'Writing...';
+        const res = await apiPost({ action: 'aiAssist', password: state.adminPass, mode: 'partnerPitch', payload: { partner: p } });
+        pAct.textContent = '\u2728 AI Pitch';
+        showInfoDialog('WhatsApp Renewal Pitch', res.ok ? res.text : (res.error || 'AI error'), res.ok);
+        return;
+      }
+      pAct.disabled = true;
+      const res = await apiPost({ action: act === 'delete' ? 'deletePartner' : 'togglePartner', password: state.adminPass, id: id });
+      if (res && res.ok) { toast('Partner updated!'); await adminSync(); renderAdminTab(); loadPublicData(); }
+      else { toast((res && res.error) || 'Failed'); pAct.disabled = false; }
+      return;
+    }
+
+    if (t.id === 'runHealthBtn') {
+      t.disabled = true; t.textContent = 'Running...';
+      const res = await apiPost({ action: 'diagnostics', password: state.adminPass });
+      t.disabled = false; t.textContent = 'Run Live Diagnostics';
+      if (!res.ok) { $('healthOut').textContent = res.error || 'Failed.'; return; }
+      const c = res.checks;
+      $('healthOut').innerHTML =
+        '<div>Salted SHA-256 Auth: <strong>' + (c.saltedAuth ? '\u2705 Active' : '\u26A0\uFE0F Upgrade below now') + '</strong></div>' +
+        '<div>Gemini Free AI Key: <strong>' + (c.geminiKey ? '\u2705 Connected' : '\u274C Missing') + '</strong></div>' +
+        '<div>Telegram Alerts: <strong>' + (c.telegram ? '\u2705 Connected' : '\u274C Missing') + '</strong></div>' +
+        '<div>Gmail Backup: <strong>' + (c.gmail ? '\u2705 Connected' : '\u274C Missing') + '</strong></div>' +
+        '<div>Live Exec URL: <strong>' + (c.execUrl ? '\u2705 Set' : '\u274C Missing') + '</strong></div>' +
+        '<div>Live Board: <strong>' + c.liveItems + ' posts, ' + c.activePartners + ' partners, ' + c.badLinks + ' broken links</strong></div>';
+      return;
+    }
+
+    if (t.id === 'toggleNewPassBtn') {
+      const inp = $('newPassInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      t.textContent = inp.type === 'password' ? 'Show' : 'Hide';
+      return;
+    }
+
+    if (t.id === 'saveNewPassBtn') {
+      const nw = $('newPassInput').value;
+      t.disabled = true; t.textContent = 'Upgrading...';
+      const res = await apiPost({ action: 'changePassword', password: state.adminPass, newPassword: nw });
+      t.disabled = false; t.textContent = 'Upgrade & Save Password';
+      if (res.ok) { state.adminPass = nw; $('newPassInput').value = ''; toast('Upgraded to salted SHA-256!'); }
+      else toast(res.error || 'Password too weak.');
+      return;
+    }
+
+    if (t.id === 'saveExecBtn') {
+      const u = $('execUrlInput').value.trim();
+      if (!u.startsWith('https://script.google.com/')) { toast('Must be a valid /exec URL.'); return; }
+      state.scriptUrl = u; localStorage.setItem(LS_SCRIPT_URL, u); toast('Backend URL updated!'); loadPublicData();
+      return;
+    }
+
+    if (t.id === 'lockAdminBtn') {
+      state.adminPass = ''; closeModal('adminModal'); toast('Admin locked.');
+      return;
+    }
+
+    if (t.id === 'refreshQrBtn') {
+      const u = $('qrUrlInput').value.trim();
+      if (!u) return;
+      $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(u);
+      $('qrUrlText').textContent = u;
+    }
+  });
+
+  $('admTabBody').addEventListener('submit', async (e) => {
+    if (e.target.id !== 'partnerForm') return;
+    e.preventDefault();
+    const parts = [];
+    document.querySelectorAll('#pChToggles .ch-toggle.active').forEach((b) => {
+      const k = b.dataset.pch;
+      let v = cleanContactInput($('pch' + k[0].toUpperCase() + k.slice(1)).value);
+      if (k === 'wa' || k === 'call') {
+        v = v.replace(/\D/g, '');
+        if (v.length === 12 && v.startsWith('91')) v = v.slice(2);
+      } else if (k === 'ig' || k === 'tg') {
+        v = v.replace(/^@+/, '');
+      }
+      if (v) parts.push(k + ':' + v);
+    });
+    if (!parts.length) { toast('Enable and fill at least 1 contact channel.'); return; }
+    const btn = $('savePartnerBtn');
+    btn.disabled = true; btn.textContent = 'Saving...';
+    try {
+      const partner = {
+        id: state.editingPartnerId || '',
+        name: $('pName').value.trim(),
+        code: $('pCode').value.trim().toUpperCase(),
+        tagline: $('pTagline').value.trim(),
+        description: $('pDesc').value.trim(),
+        location: $('pLoc').value.trim(),
+        expiresAt: $('pExp').value || '',
+        placement: $('pPlace').value,
+        targetCategory: $('pFeedTarget').value + '|' + $('pBizCat').value,
+        whatsapp: parts.join('|'),
+        active: true
+      };
+      const res = await apiPost({ action: 'savePartner', password: state.adminPass, partner: partner });
+      if (!res.ok) { toast(res.error || 'Could not save partner.'); return; }
+      state.editingPartnerId = '';
+      state.partnerDrawerOpen = false;
+      toast('Partner saved!');
+      await adminSync();
+      renderAdminTab();
+      loadPublicData();
+    } catch (_) { toast('Network error.'); }
+    finally { btn.disabled = false; btn.textContent = 'Save Partner'; }
+  });
+
+  $('editPostForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('saveEditPostBtn');
+    btn.disabled = true; btn.textContent = 'Saving...';
+    try {
+      const res = await apiPost({
+        action: 'saveItem',
+        password: state.adminPass,
+        item: {
+          id: $('epId').value,
+          postType: $('epType').value,
+          status: $('epStatus').value,
+          title: $('epTitle').value.trim(),
+          price: Number($('epPrice').value) || 0,
+          category: $('epCat').value.trim(),
+          location: $('epLoc').value.trim(),
+          description: $('epDesc').value.trim()
+        }
+      });
+      if (!res.ok) { toast(res.error || 'Save failed.'); return; }
+      closeModal('editPostModal');
+      toast('Listing updated!');
+      await adminSync();
+      renderAdminTab();
+      loadPublicData();
+    } catch (_) { toast('Network error.'); }
+    finally { btn.disabled = false; btn.textContent = 'Save Changes'; }
+  });
+
+  /* BOOT */
+  updateSavedBadge();
+  renderAll();
+  loadPublicData();
+  if (new URLSearchParams(window.location.search).get('admin') === '1') {
+    setTimeout(openAdmin, 150);
+  }
+})();
+</script>
+</body>
+</html>
