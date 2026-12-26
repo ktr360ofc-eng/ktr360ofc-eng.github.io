@@ -157,6 +157,7 @@ body.modal-open { overflow: hidden; }
   font-family: inherit; color: var(--ink-900); box-shadow: var(--shadow-xs); outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
+.search-input::-webkit-search-cancel-button, .search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
 .search-input:focus { border-color: var(--sky-600); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14); background: #fff; }
 .search-clear {
   position: absolute; right: 8px; width: 30px; height: 30px; border-radius: 50%;
@@ -180,12 +181,17 @@ body.modal-open { overflow: hidden; }
 .quick-chip.active { background: var(--sky-600); border-color: var(--sky-600); color: #fff; }
 
 .tabs-bar {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
-  background: rgba(226, 232, 240, 0.72); padding: 4px; border-radius: var(--radius-md); margin-bottom: 10px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.82fr 1.12fr 0.96fr;
+  gap: 4px;
+  background: rgba(226, 232, 240, 0.72);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
 }
 .tab-btn {
   min-width: 0; height: 38px; padding: 0 4px; border-radius: 10px; border: none;
-  background: transparent; color: var(--ink-700); font-size: 13px; font-weight: 700;
+  background: transparent; color: var(--ink-700); font-size: 12.5px; font-weight: 700;
   font-family: inherit; cursor: pointer; display: inline-flex; align-items: center;
   justify-content: center; gap: 4px; white-space: nowrap; overflow: hidden; transition: all 0.15s ease;
 }
@@ -194,8 +200,8 @@ body.modal-open { overflow: hidden; }
 .tab-btn.active .tab-count { color: var(--sky-600); }
 
 @media (max-width: 380px) {
-  .tab-btn { font-size: 11.5px; gap: 3px; }
-  .tab-count { font-size: 10.5px; }
+  .tab-btn { font-size: 11px; gap: 3px; padding: 0 2px; }
+  .tab-count { font-size: 10px; }
   .header-inner { padding: 8px 10px; }
   .app-main { padding: 10px 10px 32px; }
 }
@@ -316,7 +322,7 @@ body.modal-open { overflow: hidden; }
 
 .card-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(226, 232, 240, 0.7); }
 .loc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12.5px; color: var(--ink-500); font-weight: 600; }
-.loc-left { display: inline-flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loc-left { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sold-link { border: none; background: none; color: var(--ink-500); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 4px; flex-shrink: 0; font-family: inherit; }
 .verified-note { color: var(--sky-600); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
 
@@ -464,9 +470,8 @@ body.modal-open { overflow: hidden; }
 .code-box { background: #f8fafc; border: 1.5px dashed var(--sky-600); border-radius: 14px; padding: 16px; text-align: center; margin: 14px 0; }
 .code-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; font-weight: 800; letter-spacing: 0.08em; color: var(--ink-900); margin: 6px 0 12px; }
 
-.adm-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border-soft); padding: 0 14px; background: #fff; flex-shrink: 0; }
-.adm-tabs::-webkit-scrollbar { display: none; }
-.adm-tab { flex-shrink: 0; padding: 12px 12px 10px; border: none; border-bottom: 2.5px solid transparent; background: none; color: var(--ink-500); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.adm-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--border-soft); padding: 0 8px; background: #fff; flex-shrink: 0; }
+.adm-tab { padding: 12px 4px 10px; border: none; border-bottom: 2.5px solid transparent; background: none; color: var(--ink-500); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center; white-space: nowrap; }
 .adm-tab.active { color: var(--ink-900); border-bottom-color: var(--ink-900); }
 
 .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -483,6 +488,7 @@ body.modal-open { overflow: hidden; }
 .tint-btn.blue { background: var(--sky-50); color: #0369a1; border-color: rgba(2, 132, 199, 0.22); }
 .tint-btn.amber { background: var(--amber-50); color: #b45309; border-color: rgba(217, 119, 6, 0.22); }
 .tint-btn.red { background: var(--rose-50); color: #b91c1c; border-color: rgba(220, 38, 38, 0.22); }
+.tint-btn.red.confirming { background: #dc2626; color: #fff; border-color: #dc2626; }
 .tint-btn.slate { background: #f1f5f9; color: var(--ink-700); border-color: var(--border); }
 
 .sec-block { border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid var(--border-soft); background: #fff; }
@@ -492,9 +498,10 @@ body.modal-open { overflow: hidden; }
 .qr-poster { background: linear-gradient(145deg, #0f172a, #1e293b); color: #fff; border-radius: 18px; padding: 22px 18px; text-align: center; margin-top: 12px; }
 .qr-frame { display: inline-block; background: #fff; padding: 10px; border-radius: 14px; margin: 14px 0; }
 
-.rate-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 10px 0 14px; }
-.rate-table th, .rate-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border-soft); }
-.rate-table th { color: var(--ink-500); font-weight: 700; font-size: 11.5px; }
+.slot-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 14px; }
+.slot-item { padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border-soft); background: #f8fafc; }
+.slot-item strong { display: block; font-size: 13.5px; color: var(--ink-900); margin-bottom: 2px; }
+.slot-item span { font-size: 12px; color: var(--ink-500); line-height: 1.4; display: block; }
 
 @media (hover: hover) {
   .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
@@ -521,7 +528,7 @@ body.modal-open { overflow: hidden; }
     flex-wrap: wrap; overflow-x: visible; padding-right: 0;
     -webkit-mask-image: none; mask-image: none;
   }
-  .tabs-bar { max-width: 560px; }
+  .tabs-bar { max-width: 580px; }
 }
 
 @media (min-width: 1024px) {
@@ -573,7 +580,7 @@ body.modal-open { overflow: hidden; }
   </section>
 
   <nav class="tabs-bar" role="tablist" aria-label="Board Sections">
-    <button type="button" class="tab-btn active" data-tab="sell">Buy <span class="tab-count" id="cnt-sell">0</span></button>
+    <button type="button" class="tab-btn active" data-tab="sell">Buy/Sell <span class="tab-count" id="cnt-sell">0</span></button>
     <button type="button" class="tab-btn" data-tab="flat">Flats <span class="tab-count" id="cnt-flat">0</span></button>
     <button type="button" class="tab-btn" data-tab="request">Requests <span class="tab-count" id="cnt-request">0</span></button>
     <button type="button" class="tab-btn" data-tab="nearby">Nearby <span class="tab-count" id="cnt-nearby">0</span></button>
@@ -650,7 +657,7 @@ body.modal-open { overflow: hidden; }
 
         <div class="form-group">
           <label class="form-label" id="titleLabel">Item Title *</label>
-          <input type="text" class="input" id="fTitle" maxlength="110" placeholder="e.g. Symphony Diet 12T Air Cooler" required>
+          <input type="text" class="input" id="fTitle" minlength="3" maxlength="110" placeholder="e.g. Symphony Diet 12T Air Cooler" required>
         </div>
 
         <div class="form-grid-2">
@@ -718,14 +725,14 @@ body.modal-open { overflow: hidden; }
 
         <div class="form-group">
           <label class="form-label">Location / Society / Street *</label>
-          <input type="text" class="input" id="fLocation" maxlength="80" placeholder="e.g. Abode Valley, Estancia, Kakkan St" required>
+          <input type="text" class="input" id="fLocation" minlength="2" maxlength="80" placeholder="e.g. Abode Valley, Estancia, Kakkan St" required>
           <div class="form-hint warn" id="flatLocWarn" style="display:none">Society or street name only &mdash; never post your exact flat or door number.</div>
           <div class="chip-pickers" id="locPickers"></div>
         </div>
 
         <div class="form-group">
           <label class="form-label">Description *</label>
-          <textarea class="textarea" id="fDesc" maxlength="800" placeholder="Key details, age, pickup timing, inclusions..." required></textarea>
+          <textarea class="textarea" id="fDesc" minlength="5" maxlength="800" placeholder="Key details, age, pickup timing, inclusions..." required></textarea>
         </div>
 
         <div class="form-group" id="photoWrap">
@@ -754,7 +761,7 @@ body.modal-open { overflow: hidden; }
         <div class="form-group">
           <label class="form-label">Secret Remove Code (So you can mark it Sold later) *</label>
           <div style="display:flex;gap:8px">
-            <input type="text" class="input" id="fRemoveCode" maxlength="24" placeholder="e.g. blue4821" required>
+            <input type="text" class="input" id="fRemoveCode" minlength="4" maxlength="24" placeholder="e.g. blue4821" required>
             <button type="button" class="outline-btn" id="genCodeBtn" style="flex-shrink:0;border-radius:11px">Auto</button>
           </div>
           <div class="form-hint">Save this code! You will need it to wipe your contact once sold or filled.</div>
@@ -847,33 +854,39 @@ body.modal-open { overflow: hidden; }
   </div>
 </div>
 
-<!-- LIST YOUR BUSINESS MODAL -->
+<!-- LIST YOUR BUSINESS MODAL (NO PUBLIC PRICING — PRIVATE DM QUOTE) -->
 <div class="modal-backdrop" id="bizModal">
   <div class="modal-sheet">
     <div class="modal-header">
-      <div><h2 class="modal-title">Promote on KTR360</h2><div class="modal-sub">Reach Potheri, Abode Valley, Estancia &amp; KTR locals</div></div>
+      <div><h2 class="modal-title">List Your Business</h2><div class="modal-sub">Reach Potheri, Abode Valley, Estancia &amp; KTR locals</div></div>
       <button type="button" class="close-btn" data-close="bizModal">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="sec-block" style="background:var(--emerald-50);border-color:rgba(5,150,105,0.28)">
-        <strong style="color:#065f46">Free 7-Day Tracked Trial:</strong> Every new Potheri partner gets a live card, custom <code>KTR-</code> code, and click proof before paying &#8377;1.
+      <div class="sec-block" style="background:var(--sky-50);border-color:rgba(2,132,199,0.22);font-size:13px;line-height:1.45;color:#075985">
+        <strong>Direct Local Leads:</strong> Get a verified business card with direct WhatsApp, Call, or Instagram buttons and tracked click reports. Plans &amp; slot availability are shared privately on DM.
       </div>
-      <table class="rate-table">
-        <thead><tr><th>Placement Slot</th><th>Founding Rate</th><th>Standard</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Nearby Verified</strong></td><td>&#8377;1,500&ndash;2,000/mo</td><td>&#8377;3,000/mo</td></tr>
-          <tr><td><strong>In-Feed Verified Local</strong></td><td>&#8377;3,500&ndash;4,500/mo</td><td>&#8377;7,500/mo</td></tr>
-          <tr><td><strong>&#9733; Featured #1 (Per Tab)</strong><br><span style="color:var(--ink-500);font-size:11px">Flats / Buy / Nearby / Requests</span></td><td>&#8377;2,000&ndash;5,000/mo</td><td>&#8377;4,000&ndash;10,000/mo</td></tr>
-        </tbody>
-      </table>
+      <div class="slot-list">
+        <div class="slot-item">
+          <strong>Nearby Verified Directory</strong>
+          <span>Permanent listing in the Nearby tab under your service category.</span>
+        </div>
+        <div class="slot-item">
+          <strong>In-Feed Verified Local + Nearby</strong>
+          <span>Appears inside active Buy/Sell, Flats, or Requests feeds plus Nearby.</span>
+        </div>
+        <div class="slot-item">
+          <strong>&#9733; Featured #1 Spotlight</strong>
+          <span>Exclusive top-of-page slot on your chosen tab(s) for maximum clicks.</span>
+        </div>
+      </div>
       <form id="bizForm">
-        <div class="form-group"><label class="form-label">Business Name *</label><input type="text" class="input" id="bizName" placeholder="e.g. Sri Sai Mens PG / Potheri Tiffins" required></div>
+        <div class="form-group"><label class="form-label">Business Name *</label><input type="text" class="input" id="bizName" placeholder="e.g. Sri Sai PG / Potheri Tiffins" required></div>
         <div class="form-grid-2">
           <div class="form-group"><label class="form-label">Category</label><select class="select" id="bizCat"></select></div>
-          <div class="form-group"><label class="form-label">Area / Landmark</label><input type="text" class="input" id="bizLoc" placeholder="e.g. Kakkan St, Potheri"></div>
+          <div class="form-group"><label class="form-label">Area / Landmark</label><input type="text" class="input" id="bizLoc" placeholder="e.g. Kakkan St"></div>
         </div>
         <div class="form-group"><label class="form-label">Offer / Details</label><input type="text" class="input" id="bizOffer" placeholder="e.g. Free trial meal / Zero deposit"></div>
-        <button type="submit" class="primary-btn sky">Start Free 7-Day Trial via DM</button>
+        <button type="submit" class="primary-btn sky">Inquire &amp; Get Plans via DM</button>
       </form>
     </div>
   </div>
@@ -921,8 +934,8 @@ body.modal-open { overflow: hidden; }
     <div id="admDashWrap" style="display:none;flex-direction:column;flex:1;min-height:0">
       <div class="adm-tabs">
         <button type="button" class="adm-tab active" data-atab="posts">Posts</button>
-        <button type="button" class="adm-tab" data-atab="partners">Local Partners &amp; Clicks</button>
-        <button type="button" class="adm-tab" data-atab="settings">Password &amp; Sheet</button>
+        <button type="button" class="adm-tab" data-atab="partners">Partners</button>
+        <button type="button" class="adm-tab" data-atab="settings">Security</button>
         <button type="button" class="adm-tab" data-atab="qr">Share QR</button>
       </div>
       <div class="modal-body" id="admTabBody"></div>
@@ -960,7 +973,7 @@ body.modal-open { overflow: hidden; }
           <div class="form-group">
             <label class="form-label">Tab Type</label>
             <select class="select" id="epType">
-              <option value="sell">Buy &amp; Sell</option>
+              <option value="sell">Buy/Sell</option>
               <option value="flat">Flats &amp; PGs</option>
               <option value="request">Requests</option>
             </select>
@@ -1021,6 +1034,8 @@ body.modal-open { overflow: hidden; }
   const LS_REPORT_TS = 'ktr360_report_ts_v1';
   const LS_SCRIPT_URL = 'ktr360_exec_url_v1';
 
+  const PIN_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+
   const state = {
     scriptUrl: localStorage.getItem(LS_SCRIPT_URL) || CONFIG.scriptUrl,
     items: [],
@@ -1075,10 +1090,29 @@ body.modal-open { overflow: hidden; }
     if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
     const d = new Date(s);
     if (isNaN(d.getTime())) return '';
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return y + '-' + m + '-' + day;
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  /* SMART PARSER: supports '::' (new), '|' (legacy), and '/' (Apps Script cleanText_ fallback) */
+  function parseTargetCategory(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return { feeds: ['Nearby'], bizCat: 'Local Services' };
+    let feedPart = 'Nearby', bizCat = 'Local Services';
+    if (s.includes('::')) {
+      const idx = s.indexOf('::');
+      feedPart = s.slice(0, idx).trim();
+      bizCat = s.slice(idx + 2).trim() || 'Local Services';
+    } else if (s.includes('|')) {
+      const idx = s.indexOf('|');
+      feedPart = s.slice(0, idx).trim();
+      bizCat = s.slice(idx + 1).trim() || 'Local Services';
+    } else {
+      const m = s.match(/^(All|Buy|Flats|Requests|Nearby(?:,[A-Za-z]+)*)\/(.+)$/i);
+      if (m) { feedPart = m[1].trim(); bizCat = m[2].trim(); }
+      else { bizCat = s; }
+    }
+    const feeds = feedPart.split(',').map((x) => x.trim()).filter(Boolean);
+    return { feeds: feeds.length ? feeds : ['Nearby'], bizCat: bizCat };
   }
 
   function formatINR(n) {
@@ -1127,14 +1161,16 @@ body.modal-open { overflow: hidden; }
     if (!w) window.location.href = url;
   }
 
-  /* MODAL STACK + ANDROID BACK-BUTTON SUPPORT */
+  /* MODAL STACK + ANDROID BACK-BUTTON SUPPORT (STACK-SAFE) */
   const openModals = [];
+  let ignorePopCount = 0;
   function openModal(id) {
     const el = $(id);
     if (!el || el.classList.contains('open')) return;
+    openModals.push(id);
+    el.style.zIndex = String(80 + openModals.length * 5);
     el.classList.add('open');
     document.body.classList.add('modal-open');
-    openModals.push(id);
     try { history.pushState({ ktrModal: id }, ''); } catch (_) {}
   }
 
@@ -1142,15 +1178,18 @@ body.modal-open { overflow: hidden; }
     const el = $(id);
     if (!el || !el.classList.contains('open')) return;
     el.classList.remove('open');
+    el.style.zIndex = '';
     const idx = openModals.lastIndexOf(id);
     if (idx > -1) openModals.splice(idx, 1);
     if (!openModals.length) document.body.classList.remove('modal-open');
     if (!fromPop && history.state && history.state.ktrModal === id) {
-      try { history.back(); } catch (_) {}
+      ignorePopCount++;
+      try { history.back(); } catch (_) { ignorePopCount = Math.max(0, ignorePopCount - 1); }
     }
   }
 
   window.addEventListener('popstate', () => {
+    if (ignorePopCount > 0) { ignorePopCount--; return; }
     if (openModals.length) closeModal(openModals[openModals.length - 1], true);
   });
 
@@ -1280,7 +1319,7 @@ body.modal-open { overflow: hidden; }
       const d = ch.val.replace(/\D/g, '');
       const full = d.length === 10 ? '91' + d : d;
       const msg = isPartner
-        ? 'Hi, saw ' + itemTitle + ' on KTR360 (Code: ' + (code || 'KTR360') + '). Please share details.'
+        ? ('Hi, saw ' + itemTitle + ' on KTR360' + (code && code !== 'KTR-LOCAL' && code !== 'NONE' ? ' (Code: ' + code + ')' : '') + '. Please share details.')
         : 'Hi, saw your KTR360 listing "' + itemTitle + '". Is it still available? Could you share 1-2 photos?';
       return 'https://wa.me/' + full + '?text=' + encodeURIComponent(msg);
     }
@@ -1344,8 +1383,7 @@ body.modal-open { overflow: hidden; }
   function filterItemsForTab(tab, ignoreSub) {
     if (tab === 'nearby') {
       return state.partners.filter((p) => {
-        const parts = String(p.targetCategory || 'All|Local Services').split('|');
-        const bizCat = parts[1] || parts[0] || 'Local Services';
+        const bizCat = parseTargetCategory(p.targetCategory).bizCat;
         if (!ignoreSub && state.sub !== 'All' && bizCat !== state.sub) return false;
         const blob = [p.name, p.tagline, p.description, p.location, bizCat, p.code].join(' ');
         return matchesQuery(blob, 0, state.q);
@@ -1367,23 +1405,24 @@ body.modal-open { overflow: hidden; }
     });
   }
 
-  /* PER-TAB FEATURED + IN-FEED PARTNER TARGETING */
+  /* PER-TAB FEATURED + MULTI-FEED PARTNER TARGETING */
   const TAB_KEY_MAP = { sell: 'Buy', flat: 'Flats', request: 'Requests', nearby: 'Nearby' };
+  const TAB_LABEL_MAP = { sell: 'Buy/Sell', flat: 'Flats', request: 'Requests', nearby: 'Nearby' };
 
   function getFeaturedPartnerForTab(tab) {
     const targetName = TAB_KEY_MAP[tab] || 'All';
     const heroes = state.partners.filter((p) => p.placement === 'hero');
-    const exact = heroes.find((p) => String(p.targetCategory || '').split('|')[0] === targetName);
+    const exact = heroes.find((p) => parseTargetCategory(p.targetCategory).feeds.includes(targetName));
     if (exact) return exact;
-    return heroes.find((p) => String(p.targetCategory || 'All').split('|')[0] === 'All') || null;
+    return heroes.find((p) => parseTargetCategory(p.targetCategory).feeds.includes('All')) || null;
   }
 
   function getInfeedPartnersForTab(tab, excludeId) {
     const targetName = TAB_KEY_MAP[tab] || 'All';
     const list = state.partners.filter((p) => {
       if (p.id === excludeId || p.placement !== 'infeed') return false;
-      const tFeed = String(p.targetCategory || 'All').split('|')[0];
-      return tFeed === 'All' || tFeed === targetName;
+      const feeds = parseTargetCategory(p.targetCategory).feeds;
+      return feeds.includes('All') || feeds.includes(targetName);
     });
     if (list.length <= 1) return list;
     const shift = state.sessionSeed % list.length;
@@ -1419,7 +1458,7 @@ body.modal-open { overflow: hidden; }
 
   function buildPartnerCardHtml(p, isHero, labelText) {
     const channels = parseChannels(p.whatsapp);
-    const bizCat = (String(p.targetCategory || '').split('|')[1] || 'Local Partner').trim();
+    const bizCat = parseTargetCategory(p.targetCategory).bizCat;
     const badgeClass = isHero ? 'featured' : 'verified';
     const badgeLabel = isHero ? '\u2605 Featured' : (labelText || 'Verified Local');
     const ctas = buildCtaHtml(channels, p.name, true, p.id, p.code);
@@ -1427,9 +1466,7 @@ body.modal-open { overflow: hidden; }
     return '<article class="card ' + (isHero ? 'hero-card' : 'partner-card') + '">' +
       '<div class="card-top">' +
         '<span class="badge-pill ' + badgeClass + '">' + escapeHtml(badgeLabel) + ' &bull; ' + escapeHtml(bizCat) + '</span>' +
-        '<button type="button" class="code-copy-btn" data-copy-code="' + escapeHtml(p.code || 'KTR360') + '" title="Copy Partner Code">' +
-          escapeHtml(p.code || 'KTR360') + ' <span aria-hidden="true">&#10697;</span>' +
-        '</button>' +
+        (p.code && p.code !== 'KTR-LOCAL' && p.code !== 'NONE' ? '<button type="button" class="code-copy-btn" data-copy-code="' + escapeHtml(p.code) + '" title="Copy Offer Code">' + escapeHtml(p.code) + ' <span aria-hidden="true">&#10697;</span></button>' : '') +
       '</div>' +
       '<div class="hero-left">' +
         '<h3 class="card-title">' + escapeHtml(p.name) + '</h3>' +
@@ -1439,7 +1476,7 @@ body.modal-open { overflow: hidden; }
       '</div>' +
       '<div class="card-footer">' +
         '<div class="loc-row">' +
-          '<span class="loc-left">&#128205; ' + escapeHtml(p.location || 'Potheri / KTR') + '</span>' +
+          '<span class="loc-left">' + PIN_SVG + '<span>' + escapeHtml(p.location || 'Potheri / KTR') + '</span></span>' +
           '<span class="verified-note">&#10003; Verified</span>' +
         '</div>' +
         '<div class="cta-row">' +
@@ -1495,7 +1532,7 @@ body.modal-open { overflow: hidden; }
       (longDesc ? '<button type="button" class="read-more-btn">Read more</button>' : '') +
       '<div class="card-footer">' +
         '<div class="loc-row">' +
-          '<span class="loc-left">&#128205; ' + escapeHtml(it.location) + '</span>' +
+          '<span class="loc-left">' + PIN_SVG + '<span>' + escapeHtml(it.location) + '</span></span>' +
           (it.hasRemoveCode ? '<button type="button" class="sold-link" data-sold-id="' + escapeHtml(it.id) + '">' + (it.postType === 'flat' ? 'Filled?' : 'Sold?') + '</button>' : '') +
         '</div>' +
         '<div class="cta-row">' +
@@ -1532,7 +1569,7 @@ body.modal-open { overflow: hidden; }
       let html = hero ? buildPartnerCardHtml(hero, true) : '';
       html += rest.map((p) => buildPartnerCardHtml(p, false, 'Verified Partner')).join('');
       if (!html) {
-        html = '<div class="empty-box"><h3 class="empty-title">No local partners here yet</h3><p class="empty-sub">Own a PG, tiffin service, repair shop, or rental in Potheri / KTR? Get a free 7-day tracked trial.</p><div class="empty-actions"><button type="button" class="outline-btn" id="emptyBizBtn">List Your Business Free</button></div></div>';
+        html = '<div class="empty-box"><h3 class="empty-title">No local partners here yet</h3><p class="empty-sub">Own a PG, tiffin service, repair shop, or rental in Potheri / KTR? List your business directly on KTR360.</p><div class="empty-actions"><button type="button" class="outline-btn" id="emptyBizBtn">List Your Business</button></div></div>';
       }
       grid.innerHTML = html;
       $('loadMoreWrap').style.display = 'none';
@@ -1556,12 +1593,12 @@ body.modal-open { overflow: hidden; }
       ['sell', 'flat', 'request', 'nearby'].forEach((t) => {
         if (t !== state.tab) {
           const c = filterItemsForTab(t, true).length;
-          if (c > 0) jumps.push('<button type="button" class="outline-btn" data-jump-tab="' + t + '">View ' + c + ' in ' + TAB_KEY_MAP[t] + ' &rarr;</button>');
+          if (c > 0) jumps.push('<button type="button" class="outline-btn" data-jump-tab="' + t + '">View ' + c + ' in ' + TAB_LABEL_MAP[t] + ' &rarr;</button>');
         }
       });
       const isFiltered = Boolean(state.q || state.sub !== 'All');
       grid.innerHTML = '<div class="empty-box">' +
-        '<h3 class="empty-title">' + (isFiltered ? 'No matching listings here' : ('Be the first to post in ' + TAB_KEY_MAP[state.tab])) + '</h3>' +
+        '<h3 class="empty-title">' + (isFiltered ? 'No matching listings here' : ('Be the first to post in ' + TAB_LABEL_MAP[state.tab])) + '</h3>' +
         '<p class="empty-sub">' + (isFiltered ? 'Try clearing your filter or check another tab below.' : '100% free, zero brokerage, takes 30 seconds.') + '</p>' +
         '<div class="empty-actions">' + jumps.join('') +
           (isFiltered ? '<button type="button" class="outline-btn" id="clearAllFiltersBtn">Reset Filters</button>' : '<button type="button" class="outline-btn" id="emptyPostBtn">+ Post Free Listing</button>') +
@@ -1624,6 +1661,7 @@ body.modal-open { overflow: hidden; }
     $('flatPrivNudge').style.display = activePostType === 'flat' ? 'block' : 'none';
     $('photoWrap').style.display = activePostType === 'request' ? 'none' : 'block';
     $('fPrice').required = (activePostType !== 'request');
+    $('fPrice').min = (activePostType === 'request' ? '0' : '1');
     $('titleLabel').textContent = activePostType === 'flat' ? 'Flat / Room Title *' : (activePostType === 'request' ? 'What Are You Looking For? *' : 'Item Title *');
     $('priceLabel').textContent = activePostType === 'flat' ? 'Monthly Rent (\u20B9) *' : (activePostType === 'request' ? 'Max Budget (\u20B9, optional)' : 'Price (\u20B9) *');
     $('fTitle').placeholder = activePostType === 'flat' ? 'e.g. 1 Room in 2BHK Abode Valley (No Brokerage)' : (activePostType === 'request' ? 'e.g. Looking for Casio fx-991EX Calculator' : 'e.g. Symphony Diet 12T Air Cooler');
@@ -1826,7 +1864,7 @@ body.modal-open { overflow: hidden; }
 
   $('bizForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const msg = 'Hi KTR360! I want the Free 7-Day Tracked Trial.\nBusiness: ' + $('bizName').value.trim() +
+    const msg = 'Hi KTR360! I want to list my business on KTR360.\nBusiness: ' + $('bizName').value.trim() +
       '\nCategory: ' + $('bizCat').value +
       '\nArea: ' + ($('bizLoc').value.trim() || 'Potheri / KTR') +
       '\nOffer: ' + ($('bizOffer').value.trim() || 'Standard services');
@@ -1834,6 +1872,7 @@ body.modal-open { overflow: hidden; }
     const url = CONFIG.bizWhatsapp
       ? 'https://wa.me/' + CONFIG.bizWhatsapp + '?text=' + encodeURIComponent(msg)
       : 'https://instagram.com/' + CONFIG.igHandle;
+    $('bizForm').reset();
     closeModal('bizModal');
     openExternal(url);
   });
@@ -2079,6 +2118,35 @@ body.modal-open { overflow: hidden; }
     return '<span class="badge-pill" style="background:var(--emerald-50);color:#047857">' + days + 'd left</span>';
   }
 
+  /* DYNAMIC PARTNER TARGET PICKER (ADAPTS TO PLACEMENT) */
+  function syncPartnerTargetUI(preselectedFeeds) {
+    const placeEl = $('pPlace');
+    const wrap = $('pFeedTargetWrap');
+    const pillsEl = $('pFeedPills');
+    const hintEl = $('pFeedHint');
+    if (!placeEl || !wrap || !pillsEl) return;
+    const pl = placeEl.value;
+    if (pl === 'nearby') {
+      wrap.style.display = 'none';
+      return;
+    }
+    wrap.style.display = 'block';
+    const opts = pl === 'infeed'
+      ? [{ k: 'Buy', l: 'Buy/Sell' }, { k: 'Flats', l: 'Flats' }, { k: 'Requests', l: 'Requests' }]
+      : [{ k: 'Flats', l: 'Flats' }, { k: 'Buy', l: 'Buy/Sell' }, { k: 'Nearby', l: 'Nearby' }, { k: 'Requests', l: 'Requests' }];
+    hintEl.textContent = pl === 'infeed'
+      ? 'Pick which feed(s) this partner appears inside (+ always listed in Nearby):'
+      : 'Pick which tab(s) get this partner as #1 Featured Spotlight (+ Nearby):';
+    const chosen = Array.isArray(preselectedFeeds) && preselectedFeeds.length
+      ? preselectedFeeds
+      : (pl === 'infeed' ? ['Buy', 'Flats'] : ['Flats']);
+    const isAll = chosen.includes('All');
+    pillsEl.innerHTML = opts.map((o) => {
+      const on = isAll || chosen.includes(o.k);
+      return '<button type="button" class="ch-toggle' + (on ? ' active' : '') + '" data-pfeed="' + o.k + '">' + o.l + '</button>';
+    }).join('');
+  }
+
   function renderAdminTab() {
     const body = $('admTabBody');
     if (state.admTab === 'posts') {
@@ -2121,14 +2189,15 @@ body.modal-open { overflow: hidden; }
       const activeCnt = state.adminPartners.filter((p) => p.active).length;
       const bizOpts = NEARBY_CATS.slice(1).map((c) => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>').join('');
       const pCards = state.adminPartners.length ? state.adminPartners.map((p) => {
-        const parts = String(p.targetCategory || 'All|Local Services').split('|');
-        const tFeed = parts[0] || 'All';
-        const tBiz = parts[1] || '';
+        const tc = parseTargetCategory(p.targetCategory);
+        const slotDesc = p.placement === 'nearby'
+          ? 'NEARBY ONLY'
+          : (String(p.placement || '').toUpperCase() + ' (' + tc.feeds.join(', ') + ')');
         return '<div class="adm-card">' +
           '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">' +
             '<div style="min-width:0">' +
               '<div style="font-weight:800;font-size:15px">' + escapeHtml(p.name) + '</div>' +
-              '<div style="font-size:12px;color:var(--ink-500);margin-top:2px">' + escapeHtml(p.code) + ' &bull; ' + escapeHtml(String(p.placement || '').toUpperCase()) + ' (' + escapeHtml(tFeed) + ') &bull; ' + escapeHtml(tBiz) + '</div>' +
+              '<div style="font-size:12px;color:var(--ink-500);margin-top:2px">' + escapeHtml(p.code) + ' &bull; ' + escapeHtml(slotDesc) + ' &bull; ' + escapeHtml(tc.bizCat) + '</div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">' +
                 '<span class="badge-pill" style="background:' + (p.active ? 'var(--emerald-50)' : '#f1f5f9') + ';color:' + (p.active ? '#047857' : 'var(--ink-500)') + '">' + (p.active ? 'ACTIVE' : 'PAUSED') + '</span>' +
                 trialBadgeHtml(p.expiresAt) +
@@ -2144,48 +2213,45 @@ body.modal-open { overflow: hidden; }
             '<button type="button" class="tint-btn red" data-p-act="delete" data-id="' + escapeHtml(p.id) + '">Delete</button>' +
           '</div>' +
         '</div>';
-      }).join('') : '<div class="empty-box"><div class="empty-title">No partners yet</div><p class="empty-sub">Tap "+ Add Partner" above to list your first 5 Potheri trial businesses.</p></div>';
+      }).join('') : '<div class="empty-box"><div class="empty-title">No partners yet</div><p class="empty-sub">Tap "+ Add" above to add your first Potheri local business partner.</p></div>';
 
       body.innerHTML =
         '<div class="kpi-grid">' +
           '<div class="kpi-card mint"><div class="kpi-val">' + totalClicks + '</div><div class="kpi-lbl">Total Partner Clicks</div></div>' +
           '<div class="kpi-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
             '<div><div class="kpi-val">' + activeCnt + '</div><div class="kpi-lbl">Active Partners</div></div>' +
-            '<button type="button" class="tint-btn green" id="togglePartnerDrawerBtn">' + (state.partnerDrawerOpen ? 'Close Form' : '+ Add Partner') + '</button>' +
+            '<button type="button" class="tint-btn green" id="togglePartnerDrawerBtn">' + (state.partnerDrawerOpen ? 'Close' : '+ Add') + '</button>' +
           '</div>' +
         '</div>' +
         '<div id="partnerDrawer" style="display:' + (state.partnerDrawerOpen ? 'block' : 'none') + ';margin-bottom:14px" class="sec-block">' +
           '<div class="sec-title">' + (state.editingPartnerId ? 'Edit Partner' : 'Add Local Partner') + '</div>' +
           '<div style="display:flex;gap:8px;margin-bottom:10px">' +
-            '<input type="text" class="input" id="pNotes" placeholder="Paste rough WhatsApp/shop notes for AI Polish">' +
+            '<input type="text" class="input" id="pNotes" placeholder="Paste shop notes for AI Polish">' +
             '<button type="button" class="tint-btn blue" id="aiPolishBtn" style="flex-shrink:0">&#10024; Polish</button>' +
           '</div>' +
           '<form id="partnerForm">' +
             '<div class="form-grid-2">' +
-              '<div class="form-group"><input type="text" class="input" id="pName" placeholder="Business Name *" required></div>' +
-              '<div class="form-group"><input type="text" class="input" id="pCode" placeholder="Code (e.g. KTR-PG)" required></div>' +
+              '<div class="form-group"><label class="form-label">Business Name *</label><input type="text" class="input" id="pName" placeholder="e.g. Sri Sai PG" required></div>' +
+              '<div class="form-group"><label class="form-label">Offer Code (Optional)</label><input type="text" class="input" id="pCode" placeholder="e.g. KTR-PG (optional)"></div>' +
             '</div>' +
-            '<div class="form-group"><input type="text" class="input" id="pTagline" placeholder="Headline Offer (e.g. Zero Deposit + Free Wi-Fi)"></div>' +
-            '<div class="form-group"><textarea class="textarea" id="pDesc" placeholder="Short crisp partner description..." style="min-height:68px"></textarea></div>' +
+            '<div class="form-group"><label class="form-label">Headline Offer</label><input type="text" class="input" id="pTagline" placeholder="e.g. Zero Deposit + Free Wi-Fi"></div>' +
+            '<div class="form-group"><label class="form-label">Short Description</label><textarea class="textarea" id="pDesc" placeholder="Key services, timings, highlights..." style="min-height:68px"></textarea></div>' +
             '<div class="form-grid-2">' +
-              '<div class="form-group"><input type="text" class="input" id="pLoc" placeholder="Landmark / Area"></div>' +
-              '<div class="form-group"><input type="date" class="input" id="pExp" title="Trial / Paid Expiry Date"></div>' +
+              '<div class="form-group"><label class="form-label">Landmark / Area</label><input type="text" class="input" id="pLoc" placeholder="e.g. Kakkan St"></div>' +
+              '<div class="form-group"><label class="form-label">Trial / Plan Expiry</label><input type="date" class="input" id="pExp"></div>' +
             '</div>' +
             '<div class="form-grid-2">' +
-              '<div class="form-group"><select class="select" id="pPlace">' +
-                '<option value="nearby">Nearby Verified (\u20B91.5k-3k)</option>' +
-                '<option value="infeed">In-Feed Verified Local (\u20B93.5k-7.5k)</option>' +
-                '<option value="hero">&#9733; Featured #1 Slot (\u20B92k-10k)</option>' +
+              '<div class="form-group"><label class="form-label">Placement Tier</label><select class="select" id="pPlace">' +
+                '<option value="nearby">Nearby Only</option>' +
+                '<option value="infeed">In-Feed + Nearby</option>' +
+                '<option value="hero">&#9733; Featured #1 + Nearby</option>' +
               '</select></div>' +
-              '<div class="form-group"><select class="select" id="pFeedTarget">' +
-                '<option value="Flats">Target: Flats Tab</option>' +
-                '<option value="Buy">Target: Buy Tab</option>' +
-                '<option value="Nearby">Target: Nearby Tab</option>' +
-                '<option value="Requests">Target: Requests Tab</option>' +
-                '<option value="All">Target: All 4 Tabs (Takeover)</option>' +
-              '</select></div>' +
+              '<div class="form-group"><label class="form-label">Business Category</label><select class="select" id="pBizCat">' + bizOpts + '</select></div>' +
             '</div>' +
-            '<div class="form-group"><select class="select" id="pBizCat">' + bizOpts + '</select></div>' +
+            '<div class="form-group" id="pFeedTargetWrap" style="display:none;background:#f8fafc;padding:10px 12px;border-radius:11px;border:1px solid var(--border-soft)">' +
+              '<label class="form-label" id="pFeedHint" style="margin-bottom:7px">Pick Target Tab(s)</label>' +
+              '<div class="ch-toggles" id="pFeedPills" style="margin-bottom:0"></div>' +
+            '</div>' +
             '<label class="form-label">Contact Channels (Tap to Toggle)</label>' +
             '<div class="ch-toggles" id="pChToggles">' +
               '<button type="button" class="ch-toggle active" data-pch="wa">WA</button>' +
@@ -2208,6 +2274,7 @@ body.modal-open { overflow: hidden; }
           '</form>' +
         '</div>' + pCards;
       if (state.editingPartnerId) populatePartnerForm(state.editingPartnerId);
+      else syncPartnerTargetUI();
       return;
     }
 
@@ -2231,8 +2298,9 @@ body.modal-open { overflow: hidden; }
         '<div class="sec-block">' +
           '<div class="sec-title">2. Connected Google Sheet Backend</div>' +
           '<div class="form-group"><input type="url" class="input" id="execUrlInput" value="' + escapeHtml(state.scriptUrl) + '"></div>' +
-          '<div style="display:flex;gap:8px">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             '<button type="button" class="outline-btn" id="saveExecBtn">Update URL</button>' +
+            '<button type="button" class="outline-btn" id="resetExecBtn">Reset Default</button>' +
             '<button type="button" class="outline-btn" id="lockAdminBtn">Lock Admin</button>' +
           '</div>' +
         '</div>';
@@ -2268,9 +2336,9 @@ body.modal-open { overflow: hidden; }
     $('pLoc').value = p.location || '';
     $('pExp').value = normalizeDateInput(p.expiresAt);
     $('pPlace').value = p.placement || 'nearby';
-    const parts = String(p.targetCategory || 'All|Stays & PGs').split('|');
-    $('pFeedTarget').value = parts[0] || 'All';
-    $('pBizCat').value = parts[1] || 'Stays & PGs';
+    const tc = parseTargetCategory(p.targetCategory);
+    if (NEARBY_CATS.includes(tc.bizCat)) $('pBizCat').value = tc.bizCat;
+    syncPartnerTargetUI(tc.feeds);
     const chMap = {};
     parseChannels(p.whatsapp).forEach((c) => { chMap[c.type] = c.val; });
     ['wa', 'ig', 'tg', 'call', 'link'].forEach((k) => {
@@ -2284,7 +2352,30 @@ body.modal-open { overflow: hidden; }
     });
   }
 
+  function requireTwoTapConfirm(btn) {
+    if (btn.dataset.armed === '1') {
+      btn.dataset.armed = '';
+      return true;
+    }
+    btn.dataset.armed = '1';
+    const orig = btn.textContent;
+    btn.textContent = 'Tap again?';
+    btn.classList.add('confirming');
+    setTimeout(() => {
+      if (btn && btn.dataset.armed === '1') {
+        btn.dataset.armed = '';
+        btn.textContent = orig;
+        btn.classList.remove('confirming');
+      }
+    }, 3200);
+    return false;
+  }
+
   /* ADMIN DELEGATED EVENTS */
+  $('admTabBody').addEventListener('change', (e) => {
+    if (e.target && e.target.id === 'pPlace') syncPartnerTargetUI();
+  });
+
   $('admTabBody').addEventListener('click', async (e) => {
     const t = e.target;
 
@@ -2321,6 +2412,7 @@ body.modal-open { overflow: hidden; }
         showInfoDialog('AI Moderation & Profit Radar', res.ok ? res.text : (res.error || 'AI error'), false);
         return;
       }
+      if (act === 'delete' && !requireTwoTapConfirm(postAct)) return;
       postAct.disabled = true;
       let res;
       if (act === 'delete') res = await apiPost({ action: 'deleteItem', password: state.adminPass, id: id });
@@ -2340,6 +2432,9 @@ body.modal-open { overflow: hidden; }
       return;
     }
     if (t.id === 'cancelEditPartnerBtn') { state.editingPartnerId = ''; state.partnerDrawerOpen = false; renderAdminTab(); return; }
+
+    const pfeed = t.closest('[data-pfeed]');
+    if (pfeed) { pfeed.classList.toggle('active'); return; }
 
     const pch = t.closest('[data-pch]');
     if (pch) {
@@ -2363,7 +2458,7 @@ body.modal-open { overflow: hidden; }
         if (j.tagline) $('pTagline').value = j.tagline;
         if (j.description) $('pDesc').value = j.description;
         if (j.location) $('pLoc').value = j.location;
-        if (j.placement && ['hero', 'infeed', 'nearby'].includes(j.placement)) $('pPlace').value = j.placement;
+        if (j.placement && ['hero', 'infeed', 'nearby'].includes(j.placement)) { $('pPlace').value = j.placement; syncPartnerTargetUI(); }
         if (j.bizCat && NEARBY_CATS.includes(j.bizCat)) $('pBizCat').value = j.bizCat;
         ['wa', 'ig', 'tg', 'call', 'link'].forEach((k) => {
           if (j[k]) {
@@ -2401,6 +2496,7 @@ body.modal-open { overflow: hidden; }
         showInfoDialog('WhatsApp Renewal Pitch', res.ok ? res.text : (res.error || 'AI error'), res.ok);
         return;
       }
+      if (act === 'delete' && !requireTwoTapConfirm(pAct)) return;
       pAct.disabled = true;
       const res = await apiPost({ action: act === 'delete' ? 'deletePartner' : 'togglePartner', password: state.adminPass, id: id });
       if (res && res.ok) { toast('Partner updated!'); await adminSync(); renderAdminTab(); loadPublicData(); }
@@ -2448,6 +2544,12 @@ body.modal-open { overflow: hidden; }
       return;
     }
 
+    if (t.id === 'resetExecBtn') {
+      localStorage.removeItem(LS_SCRIPT_URL); state.scriptUrl = CONFIG.scriptUrl;
+      $('execUrlInput').value = CONFIG.scriptUrl; toast('Reset to default backend URL.'); loadPublicData();
+      return;
+    }
+
     if (t.id === 'lockAdminBtn') {
       state.adminPass = ''; closeModal('adminModal'); toast('Admin locked.');
       return;
@@ -2477,6 +2579,18 @@ body.modal-open { overflow: hidden; }
       if (v) parts.push(k + ':' + v);
     });
     if (!parts.length) { toast('Enable and fill at least 1 contact channel.'); return; }
+
+    const pl = $('pPlace').value;
+    let feedTarget = 'Nearby';
+    if (pl !== 'nearby') {
+      const picked = [];
+      document.querySelectorAll('#pFeedPills [data-pfeed].active').forEach((b) => picked.push(b.dataset.pfeed));
+      if (!picked.length) { toast('Pick at least 1 target tab.'); return; }
+      feedTarget = (pl === 'hero' && picked.length === 4) || (pl === 'infeed' && picked.length === 3)
+        ? 'All'
+        : picked.join(',');
+    }
+
     const btn = $('savePartnerBtn');
     btn.disabled = true; btn.textContent = 'Saving...';
     try {
@@ -2488,8 +2602,8 @@ body.modal-open { overflow: hidden; }
         description: $('pDesc').value.trim(),
         location: $('pLoc').value.trim(),
         expiresAt: $('pExp').value || '',
-        placement: $('pPlace').value,
-        targetCategory: $('pFeedTarget').value + '|' + $('pBizCat').value,
+        placement: pl,
+        targetCategory: feedTarget + '::' + $('pBizCat').value,
         whatsapp: parts.join('|'),
         active: true
       };
