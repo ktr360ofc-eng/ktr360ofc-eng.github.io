@@ -401,6 +401,7 @@ body.modal-open { overflow: hidden; }
   backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center;
 }
 .modal-backdrop.open { display: flex; }
+.modal-backdrop.top-modal { z-index: 95; }
 
 .modal-sheet {
   width: 100%; max-width: 560px; max-height: 92dvh; background: #fff;
@@ -655,7 +656,7 @@ body.modal-open { overflow: hidden; }
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label" id="priceLabel">Price (&#8377;) *</label>
-            <input type="number" class="input" id="fPrice" min="0" max="500000" placeholder="e.g. 2500">
+            <input type="number" class="input" id="fPrice" min="0" max="500000" placeholder="e.g. 2500" required>
           </div>
           <div class="form-group" id="catWrap">
             <label class="form-label">Category *</label>
@@ -895,23 +896,6 @@ body.modal-open { overflow: hidden; }
   </div>
 </div>
 
-<!-- INFO / AI OUTPUT MODAL -->
-<div class="modal-backdrop" id="infoModal">
-  <div class="modal-sheet">
-    <div class="modal-header">
-      <div><h2 class="modal-title" id="infoTitle">Details</h2></div>
-      <button type="button" class="close-btn" data-close="infoModal">&times;</button>
-    </div>
-    <div class="modal-body">
-      <pre id="infoBody" style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.55;margin:0 0 16px;color:var(--ink-900);background:#f8fafc;padding:13px;border-radius:12px;border:1px solid var(--border-soft)"></pre>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="primary-btn sky" id="infoCopyBtn" style="display:none;flex:1">Copy Draft</button>
-        <button type="button" class="primary-btn" data-close="infoModal" style="flex:1">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- OWNER ADMIN MODAL -->
 <div class="modal-backdrop" id="adminModal">
   <div class="modal-sheet admin-sheet">
@@ -946,8 +930,24 @@ body.modal-open { overflow: hidden; }
   </div>
 </div>
 
-<!-- ADMIN EDIT POST MODAL -->
-<div class="modal-backdrop" id="editPostModal">
+<!-- ADMIN SUB-MODALS (RENDERED ABOVE ADMIN) -->
+<div class="modal-backdrop top-modal" id="infoModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div><h2 class="modal-title" id="infoTitle">Details</h2></div>
+      <button type="button" class="close-btn" data-close="infoModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <pre id="infoBody" style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.55;margin:0 0 16px;color:var(--ink-900);background:#f8fafc;padding:13px;border-radius:12px;border:1px solid var(--border-soft)"></pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="primary-btn sky" id="infoCopyBtn" style="display:none;flex:1">Copy Draft</button>
+        <button type="button" class="primary-btn" data-close="infoModal" style="flex:1">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop top-modal" id="editPostModal">
   <div class="modal-sheet">
     <div class="modal-header">
       <div><h2 class="modal-title">Edit Listing</h2><div class="modal-sub" id="editPostIdSub"></div></div>
@@ -1067,6 +1067,18 @@ body.modal-open { overflow: hidden; }
 
   function cleanContactInput(s) {
     return String(s || '').replace(/[\u200B-\u200D\uFEFF|\r\n\t]/g, '').trim();
+  }
+
+  function normalizeDateInput(val) {
+    const s = String(val || '').trim();
+    if (!s) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return '';
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
   }
 
   function formatINR(n) {
@@ -1611,6 +1623,7 @@ body.modal-open { overflow: hidden; }
     $('flatLocWarn').style.display = activePostType === 'flat' ? 'block' : 'none';
     $('flatPrivNudge').style.display = activePostType === 'flat' ? 'block' : 'none';
     $('photoWrap').style.display = activePostType === 'request' ? 'none' : 'block';
+    $('fPrice').required = (activePostType !== 'request');
     $('titleLabel').textContent = activePostType === 'flat' ? 'Flat / Room Title *' : (activePostType === 'request' ? 'What Are You Looking For? *' : 'Item Title *');
     $('priceLabel').textContent = activePostType === 'flat' ? 'Monthly Rent (\u20B9) *' : (activePostType === 'request' ? 'Max Budget (\u20B9, optional)' : 'Price (\u20B9) *');
     $('fTitle').placeholder = activePostType === 'flat' ? 'e.g. 1 Room in 2BHK Abode Valley (No Brokerage)' : (activePostType === 'request' ? 'e.g. Looking for Casio fx-991EX Calculator' : 'e.g. Symphony Diet 12T Air Cooler');
@@ -2056,8 +2069,9 @@ body.modal-open { overflow: hidden; }
   }
 
   function trialBadgeHtml(expStr) {
-    if (!expStr) return '';
-    const d = new Date(expStr + 'T23:59:59');
+    const norm = normalizeDateInput(expStr);
+    if (!norm) return '';
+    const d = new Date(norm + 'T23:59:59');
     if (isNaN(d.getTime())) return '';
     const days = Math.ceil((d.getTime() - Date.now()) / 86400000);
     if (days < 0) return '<span class="badge-pill" style="background:var(--rose-50);color:#b91c1c">EXPIRED</span>';
@@ -2252,7 +2266,7 @@ body.modal-open { overflow: hidden; }
     $('pTagline').value = p.tagline || '';
     $('pDesc').value = p.description || '';
     $('pLoc').value = p.location || '';
-    $('pExp').value = p.expiresAt || '';
+    $('pExp').value = normalizeDateInput(p.expiresAt);
     $('pPlace').value = p.placement || 'nearby';
     const parts = String(p.targetCategory || 'All|Stays & PGs').split('|');
     $('pFeedTarget').value = parts[0] || 'All';
@@ -2350,6 +2364,7 @@ body.modal-open { overflow: hidden; }
         if (j.description) $('pDesc').value = j.description;
         if (j.location) $('pLoc').value = j.location;
         if (j.placement && ['hero', 'infeed', 'nearby'].includes(j.placement)) $('pPlace').value = j.placement;
+        if (j.bizCat && NEARBY_CATS.includes(j.bizCat)) $('pBizCat').value = j.bizCat;
         ['wa', 'ig', 'tg', 'call', 'link'].forEach((k) => {
           if (j[k]) {
             const tgl = document.querySelector('#pChToggles [data-pch="' + k + '"]');
