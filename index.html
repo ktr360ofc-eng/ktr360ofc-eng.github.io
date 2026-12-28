@@ -148,7 +148,44 @@ body.modal-open { overflow: hidden; }
 
 .app-main { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 12px 14px 36px; flex: 1; }
 
-.search-section { margin-bottom: 12px; }
+.command-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.command-bar .search-box { order: 1; }
+.command-bar .quick-chips-row { order: 2; margin-top: 0; }
+.command-bar .tabs-bar { order: 3; margin-bottom: 0; }
+.kbd-hint {
+  display: none;
+  position: absolute;
+  right: 12px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--ink-400);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.search-input:not(:placeholder-shown) ~ .kbd-hint,
+.search-input:focus ~ .kbd-hint { display: none !important; }
+.safety-tip-slim {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(240, 249, 255, 0.85);
+  border: 1px solid rgba(2, 132, 199, 0.18);
+  font-size: 12px;
+  color: #075985;
+  line-height: 1.4;
+}
+.safety-tip-slim.visible { display: flex; }
 .search-box { position: relative; display: flex; align-items: center; }
 .search-icon { position: absolute; left: 13px; color: var(--ink-400); pointer-events: none; display: flex; }
 .search-input {
@@ -522,6 +559,10 @@ body.modal-open { overflow: hidden; }
 }
 
 @media (min-width: 768px) {
+  .adm-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .adm-cards-grid .adm-card { margin-bottom: 0; height: 100%; display: flex; flex-direction: column; }
+  .adm-cards-grid .adm-actions { margin-top: auto; padding-top: 10px; }
+  .saved-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .header-inner { padding: 12px 22px; }
   .app-main { padding: 18px 22px 48px; }
   .quick-chips-row, .subfilters-row {
@@ -529,6 +570,20 @@ body.modal-open { overflow: hidden; }
     -webkit-mask-image: none; mask-image: none;
   }
   .tabs-bar { max-width: 580px; }
+}
+
+@media (min-width: 900px) {
+  .command-bar {
+    grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .command-bar .tabs-bar { order: 1; max-width: none; height: 44px; align-items: center; }
+  .command-bar .tabs-bar .tab-btn { height: 36px; }
+  .command-bar .search-box { order: 2; }
+  .command-bar .quick-chips-row { order: 3; grid-column: 1 / -1; }
+  .kbd-hint { display: inline-flex; }
 }
 
 @media (min-width: 1024px) {
@@ -568,23 +623,23 @@ body.modal-open { overflow: hidden; }
 </header>
 
 <main class="app-main">
-  <section class="search-section">
+  <section class="command-bar">
     <div class="search-box">
       <span class="search-icon" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </span>
       <input type="search" id="searchInput" class="search-input" placeholder="Cooler, abode flat, under 2000..." autocomplete="off">
+      <span class="kbd-hint" aria-hidden="true">/</span>
       <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
     </div>
     <div class="quick-chips-row" id="quickChipsRow"></div>
+    <nav class="tabs-bar" role="tablist" aria-label="Board Sections">
+      <button type="button" class="tab-btn active" data-tab="sell">Buy/Sell <span class="tab-count" id="cnt-sell">0</span></button>
+      <button type="button" class="tab-btn" data-tab="flat">Flats <span class="tab-count" id="cnt-flat">0</span></button>
+      <button type="button" class="tab-btn" data-tab="request">Requests <span class="tab-count" id="cnt-request">0</span></button>
+      <button type="button" class="tab-btn" data-tab="nearby">Nearby <span class="tab-count" id="cnt-nearby">0</span></button>
+    </nav>
   </section>
-
-  <nav class="tabs-bar" role="tablist" aria-label="Board Sections">
-    <button type="button" class="tab-btn active" data-tab="sell">Buy/Sell <span class="tab-count" id="cnt-sell">0</span></button>
-    <button type="button" class="tab-btn" data-tab="flat">Flats <span class="tab-count" id="cnt-flat">0</span></button>
-    <button type="button" class="tab-btn" data-tab="request">Requests <span class="tab-count" id="cnt-request">0</span></button>
-    <button type="button" class="tab-btn" data-tab="nearby">Nearby <span class="tab-count" id="cnt-nearby">0</span></button>
-  </nav>
 
   <div class="controls-row">
     <div class="subfilters-row" id="subfiltersRow"></div>
@@ -601,6 +656,11 @@ body.modal-open { overflow: hidden; }
   <div class="scam-strip" id="flatsScamStrip">
     <span style="font-size:16px;line-height:1">&#9888;&#65039;</span>
     <div><strong>Anti-Scam Warning:</strong> Never pay UPI "visiting fees", "gate pass", or "token advance" before inspecting a room in person. Flats here are strictly <strong>Zero Brokerage</strong>.</div>
+  </div>
+
+  <div class="safety-tip-slim" id="buySafetyStrip">
+    <span aria-hidden="true">&#128737;&#65039;</span>
+    <span><strong>Safe Deals:</strong> Inspect items in person before paying &mdash; never scan a UPI QR or enter your PIN to "receive" money.</span>
   </div>
 
   <div class="status-banner" id="offlineBanner">
@@ -767,6 +827,10 @@ body.modal-open { overflow: hidden; }
           <div class="form-hint">Save this code! You will need it to wipe your contact once sold or filled.</div>
         </div>
 
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden" aria-hidden="true">
+          <label for="fCompanyWeb">Website</label>
+          <input type="text" id="fCompanyWeb" name="company_website" tabindex="-1" autocomplete="off">
+        </div>
         <button type="submit" class="primary-btn" id="submitPostBtn">Submit for Quick Review</button>
       </form>
 
@@ -963,7 +1027,7 @@ body.modal-open { overflow: hidden; }
 <div class="modal-backdrop top-modal" id="editPostModal">
   <div class="modal-sheet">
     <div class="modal-header">
-      <div><h2 class="modal-title">Edit Listing</h2><div class="modal-sub" id="editPostIdSub"></div></div>
+      <div><h2 class="modal-title" id="editPostModalTitle">Edit Listing</h2><div class="modal-sub" id="editPostIdSub"></div></div>
       <button type="button" class="close-btn" data-close="editPostModal">&times;</button>
     </div>
     <div class="modal-body">
@@ -981,20 +1045,28 @@ body.modal-open { overflow: hidden; }
           <div class="form-group">
             <label class="form-label">Status</label>
             <select class="select" id="epStatus">
-              <option value="PENDING">PENDING</option>
               <option value="LIVE">LIVE</option>
+              <option value="PENDING">PENDING</option>
               <option value="HIDDEN">HIDDEN</option>
               <option value="SOLD">SOLD (Wipes Contact)</option>
             </select>
           </div>
         </div>
-        <div class="form-group"><label class="form-label">Title</label><input type="text" class="input" id="epTitle" required></div>
+        <div class="form-group"><label class="form-label">Title *</label><input type="text" class="input" id="epTitle" minlength="3" maxlength="110" required></div>
         <div class="form-grid-2">
-          <div class="form-group"><label class="form-label">Price (&#8377;)</label><input type="number" class="input" id="epPrice"></div>
-          <div class="form-group"><label class="form-label">Category</label><input type="text" class="input" id="epCat"></div>
+          <div class="form-group"><label class="form-label">Price / Rent (&#8377;)</label><input type="number" class="input" id="epPrice" min="0" max="500000"></div>
+          <div class="form-group"><label class="form-label">Category</label><input type="text" class="input" id="epCat" placeholder="e.g. Room &amp; Cooling"></div>
         </div>
-        <div class="form-group"><label class="form-label">Location</label><input type="text" class="input" id="epLoc"></div>
-        <div class="form-group"><label class="form-label">Description</label><textarea class="textarea" id="epDesc"></textarea></div>
+        <div class="form-grid-2">
+          <div class="form-group"><label class="form-label">Condition (Buy/Sell)</label><input type="text" class="input" id="epCond" placeholder="e.g. Good / Like New"></div>
+          <div class="form-group"><label class="form-label">Location *</label><input type="text" class="input" id="epLoc" placeholder="e.g. Abode Valley" required></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact (10-digit WA, or ig:handle / tg:handle)</label>
+          <input type="text" class="input" id="epContact" placeholder="e.g. 9840112345 or ig:username">
+          <div class="form-hint">For multi-channel use <code>wa:9840112345|ig:handle</code>. Plain 10-digit number defaults to WhatsApp.</div>
+        </div>
+        <div class="form-group"><label class="form-label">Description *</label><textarea class="textarea" id="epDesc" minlength="5" maxlength="800" required></textarea></div>
         <button type="submit" class="primary-btn emerald" id="saveEditPostBtn">Save Changes</button>
       </form>
     </div>
@@ -1037,11 +1109,12 @@ body.modal-open { overflow: hidden; }
   const PIN_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 
   const state = {
-    scriptUrl: localStorage.getItem(LS_SCRIPT_URL) || CONFIG.scriptUrl,
+    scriptUrl: lsGet(LS_SCRIPT_URL, CONFIG.scriptUrl) || CONFIG.scriptUrl,
     items: [],
     partners: [],
     adminItems: [],
     adminPartners: [],
+    adminBlocked: [],
     tab: 'sell',
     sub: 'All',
     sort: 'newest',
@@ -1063,10 +1136,18 @@ body.modal-open { overflow: hidden; }
 
   const $ = (id) => document.getElementById(id);
 
-  function loadJson(k, fb) {
-    try { const v = JSON.parse(localStorage.getItem(k)); return v != null ? v : fb; } catch (_) { return fb; }
+  function lsGet(k, fb) {
+    try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (_) { return fb; }
   }
-  function saveJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+  function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (_) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (_) {} }
+  function loadJson(k, fb) {
+    try { const v = JSON.parse(lsGet(k, 'null')); return v != null ? v : fb; } catch (_) { return fb; }
+  }
+  function saveJson(k, v) { try { lsSet(k, JSON.stringify(v)); } catch (_) {} }
+  function getBoardBaseUrl() {
+    return window.location.protocol.startsWith('http') ? (window.location.origin + window.location.pathname) : CONFIG.siteUrl;
+  }
 
   function escapeHtml(s) {
     return String(s == null ? '' : s)
@@ -1157,6 +1238,11 @@ body.modal-open { overflow: hidden; }
   }
 
   function openExternal(url) {
+    const inFrame = (function(){ try { return window.self !== window.top; } catch (_) { return true; } })();
+    if (!inFrame && /wa\.me|instagram\.com|t\.me/i.test(url)) {
+      window.location.href = url;
+      return;
+    }
     const w = window.open(url, '_blank', 'noopener,noreferrer');
     if (!w) window.location.href = url;
   }
@@ -1182,7 +1268,9 @@ body.modal-open { overflow: hidden; }
     const idx = openModals.lastIndexOf(id);
     if (idx > -1) openModals.splice(idx, 1);
     if (!openModals.length) document.body.classList.remove('modal-open');
-    if (!fromPop && history.state && history.state.ktrModal === id) {
+    let sameState = false;
+    try { sameState = Boolean(history.state && history.state.ktrModal === id); } catch (_) {}
+    if (!fromPop && sameState) {
       ignorePopCount++;
       try { history.back(); } catch (_) { ignorePopCount = Math.max(0, ignorePopCount - 1); }
     }
@@ -1196,6 +1284,9 @@ body.modal-open { overflow: hidden; }
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && openModals.length) closeModal(openModals[openModals.length - 1]);
     if (e.altKey && e.shiftKey && (e.key === 'K' || e.key === 'k')) { e.preventDefault(); openAdmin(); }
+    if (e.key === '/' && !openModals.length && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
+      e.preventDefault(); $('searchInput').focus();
+    }
   });
 
   document.querySelectorAll('.modal-backdrop').forEach((bd) => {
@@ -1338,7 +1429,8 @@ body.modal-open { overflow: hidden; }
       const href = escapeHtml(channelUrl(ch, title, isPartner, code));
       const pAttr = isPartner ? ' data-partner-click="' + escapeHtml(partnerId) + '"' : '';
       const callAttr = ch.type === 'call' ? ' data-call-num="' + escapeHtml(ch.val.replace(/\D/g, '').slice(-10)) + '"' : '';
-      const targetAttr = (ch.type === 'call' || ch.type === 'em') ? '' : ' target="_blank" rel="noopener noreferrer"';
+      const inFrame = (function(){ try { return window.self !== window.top; } catch (_) { return true; } })();
+      const targetAttr = (ch.type === 'call' || ch.type === 'em' || (!inFrame && (ch.type === 'wa' || ch.type === 'ig' || ch.type === 'tg'))) ? '' : ' target="_blank" rel="noopener noreferrer"';
       if (idx === 0) {
         return '<a href="' + href + '" class="cta-primary ' + ch.type + '"' + targetAttr + pAttr + callAttr + '>' + meta.icon + '<span>' + meta.label + '</span></a>';
       }
@@ -1347,6 +1439,24 @@ body.modal-open { overflow: hidden; }
   }
 
   /* SEARCH & TYPO-TOLERANT MATCHING */
+  const SEARCH_SYNONYMS = {
+    calc: ['calculator', 'casio', 'fx'],
+    calculator: ['calc', 'casio', 'fx'],
+    fridge: ['refrigerator', 'mini fridge'],
+    bike: ['cycle', 'bicycle', 'scooty', 'activa', 'scooter'],
+    scooty: ['scooter', 'activa', 'jupiter', 'bike'],
+    cycle: ['bicycle', 'hero', 'firefox', 'btwin'],
+    ac: ['cooler', 'air cooler', 'fan'],
+    cooler: ['air cooler', 'symphony', 'bajaj', 'fan'],
+    pg: ['hostel', 'stay', 'room', 'flatmate', 'sharing'],
+    flat: ['bhk', 'room', 'flatmate', 'apartment', 'pg'],
+    room: ['flat', 'flatmate', 'pg', 'hostel', 'bhk'],
+    tiffin: ['mess', 'food', 'meals', 'kitchen', 'biryani', 'homemade'],
+    food: ['tiffin', 'mess', 'meals', 'kitchen', 'biryani', 'cake', 'bakery'],
+    laptop: ['macbook', 'dell', 'hp', 'lenovo', 'asus', 'repair'],
+    desk: ['table', 'study table', 'chair']
+  };
+
   const LANDMARK_REGEX = {
     'Abode Valley': /abod|abode/i,
     'Estancia': /estans?ia|zoho/i,
@@ -1376,6 +1486,8 @@ body.modal-open { overflow: hidden; }
       if (/^estans/.test(w) && /estans?ia/.test(blob)) return true;
       if (/^kakan/.test(w) && /kak?kan/.test(blob)) return true;
       if (/^thay?lav/.test(w) && /thay?lav/.test(blob)) return true;
+      const syns = SEARCH_SYNONYMS[w];
+      if (syns && syns.some((s) => blob.includes(s))) return true;
       return false;
     });
   }
@@ -1447,6 +1559,7 @@ body.modal-open { overflow: hidden; }
     ).join('');
     $('sortWrap').style.display = state.tab === 'nearby' ? 'none' : 'block';
     $('flatsScamStrip').classList.toggle('visible', state.tab === 'flat');
+    $('buySafetyStrip').classList.toggle('visible', state.tab === 'sell');
   }
 
   function updateTabCounts() {
@@ -1683,7 +1796,11 @@ body.modal-open { overflow: hidden; }
       const on = b.dataset.ch === 'wa';
       b.classList.toggle('active', on);
       const box = document.querySelector('[data-ch-box="' + b.dataset.ch + '"]');
-      if (box) box.style.display = on ? 'block' : 'none';
+      if (box) {
+        box.style.display = on ? 'block' : 'none';
+        const inp = box.querySelector('input');
+        if (inp) inp.disabled = !on;
+      }
     });
     $('fRemoveCode').value = makeRandomCode();
   }
@@ -1711,20 +1828,32 @@ body.modal-open { overflow: hidden; }
     const btn = e.target.closest('.ch-toggle');
     if (!btn) return;
     btn.classList.toggle('active');
+    const on = btn.classList.contains('active');
     const box = document.querySelector('[data-ch-box="' + btn.dataset.ch + '"]');
-    if (box) box.style.display = btn.classList.contains('active') ? 'block' : 'none';
+    if (box) {
+      box.style.display = on ? 'block' : 'none';
+      const inp = box.querySelector('input');
+      if (inp) inp.disabled = !on;
+    }
   });
 
   $('postForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    if ($('fCompanyWeb') && $('fCompanyWeb').value.trim()) {
+      $('postForm').style.display = 'none';
+      $('postSuccessView').style.display = 'block';
+      $('savedCodeDisplay').textContent = 'DONE';
+      return;
+    }
     const btn = $('submitPostBtn');
     const contacts = {};
     document.querySelectorAll('#postChToggles .ch-toggle.active').forEach((b) => {
       const ch = b.dataset.ch;
       let val = cleanContactInput($('ch' + ch[0].toUpperCase() + ch.slice(1)).value);
       if (ch === 'wa') {
-        val = val.replace(/\D/g, '');
+        val = val.replace(/\D/g, '').replace(/^0+/, '');
         if (val.length === 12 && val.startsWith('91')) val = val.slice(2);
+        val = val.replace(/^0+/, '');
       } else if (ch === 'ig' || ch === 'tg') {
         val = val.replace(/^@+/, '');
       }
@@ -1752,7 +1881,8 @@ body.modal-open { overflow: hidden; }
         moveIn: activePostType === 'flat' ? $('fMoveIn').value : '',
         photoLink: activePostType === 'request' ? '' : $('fPhoto').value.trim(),
         contacts: contacts,
-        removeCode: removeCode
+        removeCode: removeCode,
+        companyWebsite: ($('fCompanyWeb') && $('fCompanyWeb').value) || ''
       };
       const res = await apiPost(payload);
       if (!res.ok) { toast(res.error || 'Could not submit.'); return; }
@@ -1831,7 +1961,7 @@ body.modal-open { overflow: hidden; }
     const url = CONFIG.bizWhatsapp
       ? 'https://wa.me/' + CONFIG.bizWhatsapp + '?text=' + encodeURIComponent(msg)
       : 'https://instagram.com/' + CONFIG.igHandle;
-    closeModal('reportModal');
+    closeModal('reportModal', true);
     openExternal(url);
   });
 
@@ -1843,7 +1973,7 @@ body.modal-open { overflow: hidden; }
       $('savedListWrap').innerHTML = '<div class="empty-box"><div class="empty-title">No saved listings yet</div><p class="empty-sub">Tap the heart on any item or flat to compare later.</p></div>';
       return;
     }
-    $('savedListWrap').innerHTML = '<div style="display:flex;flex-direction:column;gap:10px">' + items.map((it) => buildPostCardHtml(it)).join('') + '</div>';
+    $('savedListWrap').innerHTML = '<div class="saved-grid" style="display:flex;flex-direction:column;gap:10px">' + items.map((it) => buildPostCardHtml(it)).join('') + '</div>';
   }
 
   $('openSavedBtn').addEventListener('click', () => { renderSavedModal(); openModal('savedModal'); });
@@ -1851,7 +1981,7 @@ body.modal-open { overflow: hidden; }
   $('waExportSavedBtn').addEventListener('click', () => {
     const items = state.items.filter((x) => state.savedIds.includes(x.id));
     if (!items.length) return;
-    const base = window.location.origin + window.location.pathname;
+    const base = getBoardBaseUrl();
     const lines = ['My Saved KTR360 Shortlist:', ''];
     items.forEach((it, i) => lines.push((i + 1) + '. ' + it.title + ' (' + formatINR(it.price) + ') - ' + it.location + '\n' + base + '?id=' + encodeURIComponent(it.id)));
     openExternal('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')));
@@ -1860,7 +1990,7 @@ body.modal-open { overflow: hidden; }
   /* BUSINESS INQUIRY, SHARE BOARD & RULES */
   $('openBizBtn').addEventListener('click', () => openModal('bizModal'));
   $('openRulesBtn').addEventListener('click', () => openModal('rulesModal'));
-  $('shareBoardBtn').addEventListener('click', () => shareUrl(window.location.origin + window.location.pathname, 'KTR360 — Potheri & KTR Noticeboard', 'Check out KTR360 — zero-brokerage local noticeboard for Potheri, Abode Valley, Estancia & KTR.'));
+  $('shareBoardBtn').addEventListener('click', () => shareUrl(getBoardBaseUrl(), 'KTR360 — Potheri & KTR Noticeboard', 'Check out KTR360 — zero-brokerage local noticeboard for Potheri, Abode Valley, Estancia & KTR.'));
 
   $('bizForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1873,7 +2003,7 @@ body.modal-open { overflow: hidden; }
       ? 'https://wa.me/' + CONFIG.bizWhatsapp + '?text=' + encodeURIComponent(msg)
       : 'https://instagram.com/' + CONFIG.igHandle;
     $('bizForm').reset();
-    closeModal('bizModal');
+    closeModal('bizModal', true);
     openExternal(url);
   });
 
@@ -1950,7 +2080,7 @@ body.modal-open { overflow: hidden; }
     if (shBtn) {
       const it = state.items.find((x) => x.id === shBtn.dataset.shareId);
       if (it) {
-        const url = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(it.id);
+        const url = getBoardBaseUrl() + '?id=' + encodeURIComponent(it.id);
         shareUrl(url, it.title + ' — KTR360', it.title + ' (' + formatINR(it.price) + ') in ' + it.location + ' on KTR360');
       }
       return;
@@ -1958,7 +2088,7 @@ body.modal-open { overflow: hidden; }
 
     const shP = t.closest('[data-share-partner]');
     if (shP) {
-      shareUrl(window.location.origin + window.location.pathname, shP.dataset.sharePartner + ' on KTR360', 'Check out ' + shP.dataset.sharePartner + ' on KTR360 Potheri Noticeboard');
+      shareUrl(getBoardBaseUrl(), shP.dataset.sharePartner + ' on KTR360', 'Check out ' + shP.dataset.sharePartner + ' on KTR360 Potheri Noticeboard');
       return;
     }
 
@@ -2037,8 +2167,28 @@ body.modal-open { overflow: hidden; }
   });
   $('footerLockBtn').addEventListener('click', openAdmin);
 
+  let admIdleTimer = null;
+  function bumpAdminIdle() {
+    clearTimeout(admIdleTimer);
+    if (!state.adminPass) return;
+    admIdleTimer = setTimeout(() => {
+      if (!state.adminPass) return;
+      state.adminPass = '';
+      if ($('adminModal').classList.contains('open')) {
+        $('admLoginView').style.display = 'block';
+        $('admDashWrap').style.display = 'none';
+        $('admSubtitle').textContent = 'Auto-locked after 15m idle';
+        toast('Admin auto-locked for security.');
+      }
+    }, 15 * 60 * 1000);
+  }
+  ['click', 'keydown', 'input', 'touchstart'].forEach((ev) => {
+    $('adminModal').addEventListener(ev, bumpAdminIdle, { passive: true });
+  });
+
   function openAdmin() {
     openModal('adminModal');
+    if (state.adminPass) bumpAdminIdle();
     if (state.adminPass) {
       $('admLoginView').style.display = 'none';
       $('admDashWrap').style.display = 'flex';
@@ -2056,6 +2206,7 @@ body.modal-open { overflow: hidden; }
     if (!res.ok) return res;
     state.adminItems = Array.isArray(res.items) ? res.items : [];
     state.adminPartners = Array.isArray(res.partners) ? res.partners : [];
+    state.adminBlocked = Array.isArray(res.blocked) ? res.blocked : [];
     $('admSubtitle').textContent = 'Connected \u2022 ' + state.adminItems.length + ' posts \u2022 ' + state.adminPartners.length + ' partners';
     return res;
   }
@@ -2076,6 +2227,7 @@ body.modal-open { overflow: hidden; }
       $('admLoginView').style.display = 'none';
       $('admDashWrap').style.display = 'flex';
       renderAdminTab();
+      bumpAdminIdle();
       toast('Admin unlocked!');
     } catch (_) {
       state.adminPass = '';
@@ -2150,37 +2302,56 @@ body.modal-open { overflow: hidden; }
   function renderAdminTab() {
     const body = $('admTabBody');
     if (state.admTab === 'posts') {
-      const counts = { PENDING: 0, LIVE: 0, HIDDEN: 0, SOLD: 0 };
+      const counts = { PENDING: 0, LIVE: 0, HIDDEN: 0, SOLD: 0, BLOCKED: state.adminBlocked.length };
       state.adminItems.forEach((x) => { if (counts[x.status] !== undefined) counts[x.status]++; });
-      const rows = state.adminItems.filter((x) => x.status === state.admPostFilter).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      const pills = ['PENDING', 'LIVE', 'HIDDEN', 'SOLD'].map((st) =>
+      const pills = ['PENDING', 'LIVE', 'HIDDEN', 'SOLD', 'BLOCKED'].map((st) =>
         '<button type="button" class="subfilter-pill' + (state.admPostFilter === st ? ' active' : '') + '" data-apf="' + st + '">' + st + ' (' + counts[st] + ')</button>'
       ).join('');
-      const cards = rows.length ? rows.map((it) =>
-        '<div class="adm-card">' +
-          '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
-            '<div><div style="font-weight:800;font-size:14.5px">' + escapeHtml(it.title) + '</div>' +
-            '<div style="font-size:12px;color:var(--ink-500);margin-top:2px">' + escapeHtml(String(it.postType || '').toUpperCase()) + ' &bull; ' + formatINR(it.price) + ' &bull; ' + escapeHtml(it.location) + ' &bull; ' + timeAgo(it.createdAt) + '</div></div>' +
-            '<span class="badge-pill" style="background:' + (it.status === 'LIVE' ? 'var(--emerald-50)' : 'var(--amber-50)') + ';color:' + (it.status === 'LIVE' ? '#047857' : '#b45309') + '">' + escapeHtml(it.status) + '</span>' +
-          '</div>' +
-          (isBrokerLikely(it) ? '<div style="margin-top:6px;font-size:11.5px;font-weight:700;color:#b45309;background:var(--amber-50);padding:5px 8px;border-radius:7px">&#9888; Commercial / Broker phrasing detected &mdash; consider pitching Nearby slot</div>' : '') +
-          (it.flags ? '<div style="margin-top:5px;font-size:11.5px;font-weight:700;color:#b91c1c">Flags: ' + it.flags + '</div>' : '') +
-          '<div style="font-size:12.5px;color:var(--ink-700);margin-top:7px">' + escapeHtml(it.description) + '</div>' +
-          '<div style="font-size:12px;color:var(--ink-500);margin-top:5px"><strong>Contact:</strong> ' + escapeHtml(it.contactValue) + '</div>' +
-          '<div class="adm-actions">' +
-            (it.status !== 'LIVE' ? '<button type="button" class="tint-btn green" data-adm-act="approve" data-id="' + escapeHtml(it.id) + '">Approve Live</button>' : '') +
-            '<button type="button" class="tint-btn slate" data-adm-act="edit" data-id="' + escapeHtml(it.id) + '">Edit</button>' +
-            (it.status === 'LIVE' ? '<button type="button" class="tint-btn amber" data-adm-act="hide" data-id="' + escapeHtml(it.id) + '">Hide</button>' : '') +
-            (it.status !== 'SOLD' ? '<button type="button" class="tint-btn blue" data-adm-act="sold" data-id="' + escapeHtml(it.id) + '">Mark Sold</button>' : '') +
-            '<button type="button" class="tint-btn blue" data-adm-act="aicheck" data-id="' + escapeHtml(it.id) + '">&#10024; AI Check</button>' +
-            '<button type="button" class="tint-btn red" data-adm-act="delete" data-id="' + escapeHtml(it.id) + '">Delete</button>' +
-          '</div>' +
-        '</div>'
-      ).join('') : '<div class="empty-box"><div class="empty-title">No ' + state.admPostFilter + ' posts</div></div>';
+
+      let cards = '';
+      if (state.admPostFilter === 'BLOCKED') {
+        cards = state.adminBlocked.length ? state.adminBlocked.map((b) =>
+          '<div class="adm-card">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">' +
+              '<div style="min-width:0"><div style="font-weight:800;font-size:14px;overflow-wrap:anywhere">' + escapeHtml(b.contact) + '</div>' +
+              '<div style="font-size:12px;color:var(--ink-500);margin-top:2px">' + escapeHtml(b.reason || 'Blocked spammer') + (b.blockedAt ? ' &bull; ' + timeAgo(b.blockedAt) : '') + '</div></div>' +
+              '<button type="button" class="tint-btn slate" data-unblock="' + escapeHtml(b.contact) + '">Unblock</button>' +
+            '</div>' +
+          '</div>'
+        ).join('') : '<div class="empty-box"><div class="empty-title">No blocked contacts</div><p class="empty-sub">Using "Block &amp; Delete" on a spam post silently blocks that phone/handle forever.</p></div>';
+      } else {
+        const rows = state.adminItems.filter((x) => x.status === state.admPostFilter).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        cards = rows.length ? rows.map((it) =>
+          '<div class="adm-card">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' +
+              '<div><div style="font-weight:800;font-size:14.5px">' + escapeHtml(it.title) + '</div>' +
+              '<div style="font-size:12px;color:var(--ink-500);margin-top:2px">' + escapeHtml(String(it.postType || '').toUpperCase()) + ' &bull; ' + formatINR(it.price) + ' &bull; ' + escapeHtml(it.location) + ' &bull; ' + timeAgo(it.createdAt) + '</div></div>' +
+              '<span class="badge-pill" style="background:' + (it.status === 'LIVE' ? 'var(--emerald-50)' : 'var(--amber-50)') + ';color:' + (it.status === 'LIVE' ? '#047857' : '#b45309') + '">' + escapeHtml(it.status) + '</span>' +
+            '</div>' +
+            (isBrokerLikely(it) ? '<div style="margin-top:6px;font-size:11.5px;font-weight:700;color:#b45309;background:var(--amber-50);padding:5px 8px;border-radius:7px">&#9888; Commercial / Broker phrasing detected &mdash; consider pitching Nearby slot</div>' : '') +
+            (it.flags ? '<div style="margin-top:5px;font-size:11.5px;font-weight:700;color:#b91c1c">Flags: ' + it.flags + '</div>' : '') +
+            '<div style="font-size:12.5px;color:var(--ink-700);margin-top:7px">' + escapeHtml(it.description) + '</div>' +
+            '<div style="font-size:12px;color:var(--ink-500);margin-top:5px"><strong>Contact:</strong> ' + escapeHtml(it.contactValue) + '</div>' +
+            '<div class="adm-actions">' +
+              (it.status !== 'LIVE' ? '<button type="button" class="tint-btn green" data-adm-act="approve" data-id="' + escapeHtml(it.id) + '">Approve Live</button>' : '') +
+              '<button type="button" class="tint-btn slate" data-adm-act="edit" data-id="' + escapeHtml(it.id) + '">Edit</button>' +
+              (it.status === 'LIVE' ? '<button type="button" class="tint-btn amber" data-adm-act="hide" data-id="' + escapeHtml(it.id) + '">Hide</button>' : '') +
+              (it.status !== 'SOLD' ? '<button type="button" class="tint-btn blue" data-adm-act="sold" data-id="' + escapeHtml(it.id) + '">Mark Sold</button>' : '') +
+              (it.status === 'LIVE' ? '<button type="button" class="tint-btn green" data-adm-act="story" data-id="' + escapeHtml(it.id) + '">Copy Story/WA</button>' : '') +
+              '<button type="button" class="tint-btn blue" data-adm-act="aicheck" data-id="' + escapeHtml(it.id) + '">&#10024; AI Check</button>' +
+              '<button type="button" class="tint-btn red" data-adm-act="delete" data-id="' + escapeHtml(it.id) + '">Delete</button>' +
+              (it.contactValue && it.contactValue !== 'Hidden' ? '<button type="button" class="tint-btn red" data-adm-act="blockdelete" data-id="' + escapeHtml(it.id) + '">Block &amp; Delete</button>' : '') +
+            '</div>' +
+          '</div>'
+        ).join('') : '<div class="empty-box"><div class="empty-title">No ' + state.admPostFilter + ' posts</div></div>';
+      }
 
       body.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap">' + pills + '</div>' +
-        '<button type="button" class="tint-btn slate" id="admRefreshBtn">&#8635; Sync</button></div>' + cards;
+        '<div style="display:flex;gap:6px">' +
+          '<button type="button" class="tint-btn green" id="admAddPostBtn">+ Add Post</button>' +
+          '<button type="button" class="tint-btn slate" id="admRefreshBtn">&#8635; Sync</button>' +
+        '</div></div><div class="adm-cards-grid">' + cards + '</div>';
       return;
     }
 
@@ -2262,17 +2433,17 @@ body.modal-open { overflow: hidden; }
             '</div>' +
             '<div id="pChInputs">' +
               '<div class="form-group" data-pch-box="wa"><input type="tel" class="input" id="pchWa" placeholder="10-digit WhatsApp number"></div>' +
-              '<div class="form-group" data-pch-box="ig" style="display:none"><input type="text" class="input" id="pchIg" placeholder="Instagram username"></div>' +
-              '<div class="form-group" data-pch-box="tg" style="display:none"><input type="text" class="input" id="pchTg" placeholder="Telegram username"></div>' +
-              '<div class="form-group" data-pch-box="call" style="display:none"><input type="tel" class="input" id="pchCall" placeholder="10-digit Call phone number"></div>' +
-              '<div class="form-group" data-pch-box="link" style="display:none"><input type="url" class="input" id="pchLink" placeholder="https://maps.google.com/... or website"></div>' +
+              '<div class="form-group" data-pch-box="ig" style="display:none"><input type="text" class="input" id="pchIg" placeholder="Instagram username" disabled></div>' +
+              '<div class="form-group" data-pch-box="tg" style="display:none"><input type="text" class="input" id="pchTg" placeholder="Telegram username" disabled></div>' +
+              '<div class="form-group" data-pch-box="call" style="display:none"><input type="tel" class="input" id="pchCall" placeholder="10-digit Call phone number" disabled></div>' +
+              '<div class="form-group" data-pch-box="link" style="display:none"><input type="url" class="input" id="pchLink" placeholder="https://maps.google.com/... or website" disabled></div>' +
             '</div>' +
             '<div style="display:flex;gap:8px">' +
               '<button type="submit" class="primary-btn" id="savePartnerBtn">Save Partner</button>' +
               (state.editingPartnerId ? '<button type="button" class="outline-btn" id="cancelEditPartnerBtn">Cancel</button>' : '') +
             '</div>' +
           '</form>' +
-        '</div>' + pCards;
+        '</div><div class="adm-cards-grid">' + pCards + '</div>';
       if (state.editingPartnerId) populatePartnerForm(state.editingPartnerId);
       else syncPartnerTargetUI();
       return;
@@ -2308,7 +2479,7 @@ body.modal-open { overflow: hidden; }
     }
 
     if (state.admTab === 'qr') {
-      const liveUrl = window.location.protocol.startsWith('http') ? (window.location.origin + window.location.pathname) : CONFIG.siteUrl;
+      const liveUrl = getBoardBaseUrl();
       const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(liveUrl);
       body.innerHTML =
         '<div class="form-group"><label class="form-label">Live Board URL for QR Poster</label>' +
@@ -2348,7 +2519,7 @@ body.modal-open { overflow: hidden; }
       const inp = $('pch' + k[0].toUpperCase() + k.slice(1));
       if (tgl) tgl.classList.toggle('active', on);
       if (box) box.style.display = on ? 'block' : 'none';
-      if (inp) inp.value = chMap[k] || '';
+      if (inp) { inp.value = chMap[k] || ''; inp.disabled = !on; }
     });
   }
 
@@ -2382,6 +2553,33 @@ body.modal-open { overflow: hidden; }
     const apf = t.closest('[data-apf]');
     if (apf) { state.admPostFilter = apf.dataset.apf; renderAdminTab(); return; }
 
+    if (t.id === 'admAddPostBtn') {
+      $('editPostModalTitle').textContent = 'Add Live Post';
+      $('editPostIdSub').textContent = 'Publishes directly without pending alert';
+      $('epId').value = '';
+      $('epType').value = 'sell';
+      $('epStatus').value = 'LIVE';
+      $('epTitle').value = '';
+      $('epPrice').value = '';
+      $('epCat').value = 'Room & Cooling';
+      $('epCond').value = 'Good';
+      $('epLoc').value = '';
+      $('epContact').value = '';
+      $('epDesc').value = '';
+      $('saveEditPostBtn').textContent = 'Publish Live Now';
+      openModal('editPostModal');
+      return;
+    }
+
+    const unblk = t.closest('[data-unblock]');
+    if (unblk) {
+      unblk.disabled = true; unblk.textContent = '...';
+      const res = await apiPost({ action: 'unblockContact', password: state.adminPass, contact: unblk.dataset.unblock });
+      if (res && res.ok) { toast('Contact unblocked!'); await adminSync(); renderAdminTab(); }
+      else { toast((res && res.error) || 'Update backend to use Blocklist'); unblk.disabled = false; unblk.textContent = 'Unblock'; }
+      return;
+    }
+
     if (t.id === 'admRefreshBtn') {
       t.textContent = 'Syncing...';
       await adminSync();
@@ -2397,12 +2595,22 @@ body.modal-open { overflow: hidden; }
       const it = state.adminItems.find((x) => x.id === id);
       if (!it) return;
       if (act === 'edit') {
+        $('editPostModalTitle').textContent = 'Edit Listing';
         $('epId').value = it.id; $('editPostIdSub').textContent = it.id;
         $('epType').value = it.postType || 'sell'; $('epStatus').value = it.status || 'PENDING';
         $('epTitle').value = it.title || ''; $('epPrice').value = it.price || 0;
-        $('epCat').value = it.category || ''; $('epLoc').value = it.location || '';
+        $('epCat').value = it.category || ''; $('epCond').value = it.condition || '';
+        $('epLoc').value = it.location || ''; $('epContact').value = it.contactValue || '';
         $('epDesc').value = it.description || '';
+        $('saveEditPostBtn').textContent = 'Save Changes';
         openModal('editPostModal');
+        return;
+      }
+      if (act === 'story') {
+        const base = getBoardBaseUrl();
+        const tag = it.postType === 'flat' ? 'zero-brokerage flat/room' : (it.postType === 'request' ? 'someone looking for' : 'up for grabs');
+        const txt = tag + ' in ' + it.location + ' — ' + it.title + (it.price ? ' (' + formatINR(it.price) + (it.postType === 'flat' ? '/mo' : '') + ')' : '') + '\ncontact direct on ktr360 (no login): ' + base + '?id=' + encodeURIComponent(it.id);
+        copyText(txt, 'Story / WhatsApp text copied!');
         return;
       }
       if (act === 'aicheck') {
@@ -2412,10 +2620,11 @@ body.modal-open { overflow: hidden; }
         showInfoDialog('AI Moderation & Profit Radar', res.ok ? res.text : (res.error || 'AI error'), false);
         return;
       }
-      if (act === 'delete' && !requireTwoTapConfirm(postAct)) return;
+      if ((act === 'delete' || act === 'blockdelete') && !requireTwoTapConfirm(postAct)) return;
       postAct.disabled = true;
       let res;
-      if (act === 'delete') res = await apiPost({ action: 'deleteItem', password: state.adminPass, id: id });
+      if (act === 'blockdelete') res = await apiPost({ action: 'blockAndDelete', password: state.adminPass, id: id, contactValue: it.contactValue, reason: 'Blocked from Admin: ' + it.title });
+      else if (act === 'delete') res = await apiPost({ action: 'deleteItem', password: state.adminPass, id: id });
       else {
         const nextStatus = act === 'approve' ? 'LIVE' : (act === 'hide' ? 'HIDDEN' : 'SOLD');
         res = await apiPost({ action: 'saveItem', password: state.adminPass, item: { id: id, status: nextStatus } });
@@ -2439,8 +2648,13 @@ body.modal-open { overflow: hidden; }
     const pch = t.closest('[data-pch]');
     if (pch) {
       pch.classList.toggle('active');
+      const on = pch.classList.contains('active');
       const box = document.querySelector('[data-pch-box="' + pch.dataset.pch + '"]');
-      if (box) box.style.display = pch.classList.contains('active') ? 'block' : 'none';
+      if (box) {
+        box.style.display = on ? 'block' : 'none';
+        const inp = box.querySelector('input');
+        if (inp) inp.disabled = !on;
+      }
       return;
     }
 
@@ -2467,7 +2681,7 @@ body.modal-open { overflow: hidden; }
             const inp = $('pch' + k[0].toUpperCase() + k.slice(1));
             if (tgl) tgl.classList.add('active');
             if (box) box.style.display = 'block';
-            if (inp) inp.value = j[k];
+            if (inp) { inp.disabled = false; inp.value = j[k]; }
           }
         });
         toast('Polished! Review & Save.');
@@ -2540,12 +2754,12 @@ body.modal-open { overflow: hidden; }
     if (t.id === 'saveExecBtn') {
       const u = $('execUrlInput').value.trim();
       if (!u.startsWith('https://script.google.com/')) { toast('Must be a valid /exec URL.'); return; }
-      state.scriptUrl = u; localStorage.setItem(LS_SCRIPT_URL, u); toast('Backend URL updated!'); loadPublicData();
+      state.scriptUrl = u; lsSet(LS_SCRIPT_URL, u); toast('Backend URL updated!'); loadPublicData();
       return;
     }
 
     if (t.id === 'resetExecBtn') {
-      localStorage.removeItem(LS_SCRIPT_URL); state.scriptUrl = CONFIG.scriptUrl;
+      lsDel(LS_SCRIPT_URL); state.scriptUrl = CONFIG.scriptUrl;
       $('execUrlInput').value = CONFIG.scriptUrl; toast('Reset to default backend URL.'); loadPublicData();
       return;
     }
@@ -2571,8 +2785,9 @@ body.modal-open { overflow: hidden; }
       const k = b.dataset.pch;
       let v = cleanContactInput($('pch' + k[0].toUpperCase() + k.slice(1)).value);
       if (k === 'wa' || k === 'call') {
-        v = v.replace(/\D/g, '');
+        v = v.replace(/\D/g, '').replace(/^0+/, '');
         if (v.length === 12 && v.startsWith('91')) v = v.slice(2);
+        v = v.replace(/^0+/, '');
       } else if (k === 'ig' || k === 'tg') {
         v = v.replace(/^@+/, '');
       }
@@ -2605,7 +2820,7 @@ body.modal-open { overflow: hidden; }
         placement: pl,
         targetCategory: feedTarget + '::' + $('pBizCat').value,
         whatsapp: parts.join('|'),
-        active: true
+        active: state.editingPartnerId ? Boolean((state.adminPartners.find((x) => x.id === state.editingPartnerId) || { active: true }).active) : true
       };
       const res = await apiPost({ action: 'savePartner', password: state.adminPass, partner: partner });
       if (!res.ok) { toast(res.error || 'Could not save partner.'); return; }
@@ -2621,7 +2836,20 @@ body.modal-open { overflow: hidden; }
 
   $('editPostForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const isNew = !$('epId').value;
+    let rawContact = cleanContactInput($('epContact').value);
+    if (rawContact && rawContact !== 'Hidden' && !rawContact.includes(':')) {
+      const digits = rawContact.replace(/\D/g, '').replace(/^0+/, '');
+      if (/^(91)?[6-9]\d{9}$/.test(digits)) {
+        rawContact = 'wa:' + digits.slice(-10);
+      } else if (rawContact.startsWith('@')) {
+        rawContact = 'ig:' + rawContact.replace(/^@+/, '');
+      }
+    }
+    if (isNew && !rawContact) { toast('Add a contact number or handle.'); return; }
+
     const btn = $('saveEditPostBtn');
+    const origTxt = btn.textContent;
     btn.disabled = true; btn.textContent = 'Saving...';
     try {
       const res = await apiPost({
@@ -2633,19 +2861,21 @@ body.modal-open { overflow: hidden; }
           status: $('epStatus').value,
           title: $('epTitle').value.trim(),
           price: Number($('epPrice').value) || 0,
-          category: $('epCat').value.trim(),
+          category: $('epCat').value.trim() || ($('epType').value === 'flat' ? 'Flats & PGs' : 'Other'),
+          condition: $('epCond').value.trim(),
           location: $('epLoc').value.trim(),
+          contactValue: rawContact,
           description: $('epDesc').value.trim()
         }
       });
       if (!res.ok) { toast(res.error || 'Save failed.'); return; }
       closeModal('editPostModal');
-      toast('Listing updated!');
+      toast(isNew ? 'Live post published!' : 'Listing updated!');
       await adminSync();
       renderAdminTab();
       loadPublicData();
     } catch (_) { toast('Network error.'); }
-    finally { btn.disabled = false; btn.textContent = 'Save Changes'; }
+    finally { btn.disabled = false; btn.textContent = origTxt; }
   });
 
   /* BOOT */
